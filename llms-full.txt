@@ -3,7 +3,8 @@
 Canonical site: https://oktin-labs.github.io/
 Source repository: https://github.com/oktin-labs/oktin
 Organization: Oktin Labs (https://github.com/oktin-labs)
-License: Dual-licensed under MIT OR Apache-2.0 (personal, academic, and commercial use permitted)
+License: Dual-licensed under Apache-2.0 OR MIT (personal, academic, and commercial use permitted)
+Current release: v0.1.3 (2026-12-26)
 
 ## What Oktin Is
 
@@ -11,12 +12,13 @@ Oktin is a pure, headless LLM inference engine written in Rust. Its scope is int
 
 ## Verified Footprint & Supply Chain
 
-- Release binary (`oktin`, CPU-only): 1.2 MB
-- Release binary (`oktin`, with NVIDIA CUDA + NVRTC): 1.5 MB
-- C-ABI shared library (`liboktin_ffi.so`): 777 KB
-- Optional HTTP/SSE gateway (`oktin-edge`): 451 KB
+- Release binary (`oktin`, CPU-only): 1.13 MiB (1,183,696 B)
+- Release binary (`oktin`, with NVIDIA CUDA + NVRTC): 1.50 MiB (1,578,688 B)
+- C-ABI shared library (`liboktin_ffi.so`): 773 KiB (791,200 B)
+- Optional HTTP/SSE gateway (`oktin-edge`): 465 KiB (476,024 B)
 - Workspace dependencies: 30 crates total
 - Security audit (`cargo audit --deny warnings`): 0 known vulnerabilities
+- Supply chain: `--locked` builds, deterministic CycloneDX 1.5 SBOM, SLSA build provenance (`attest-build-provenance@v2`), fail-closed SHA-256 installers
 - Build settings: Rust Edition 2024, `lto = "fat"`, `panic = "abort"`
 
 ## Model Loading & Quantization
@@ -31,8 +33,8 @@ Oktin is a pure, headless LLM inference engine written in Rust. Its scope is int
 Oktin separates implemented/compiled from hardware-validated:
 
 - CPU (x86_64 AVX-512, AVX2, scalar; ARM64 NEON): Implemented, tested, hardware-validated on x86_64.
-- NVIDIA CUDA (with in-memory NVRTC probe): Implemented, tested, hardware-validated.
-- Vulkan 1.3 (18 FP64-free SPIR-V shaders): Implemented, shader-validated with glslangValidator, live parity tested.
+- NVIDIA CUDA (Mini-LLM-BLAS Q4 DP4A/BF16 prefill, `cudaDeviceScheduleBlockingSync`, NVRTC probe): Implemented, tested, hardware-validated on RTX 3050 Laptop GPU (4 GiB).
+- Vulkan 1.3 (18/18 FP64-free SPIR-V shaders): Implemented, shader-validated with glslangValidator, live parity tested; awaiting community hardware receipts.
 - AMD ROCm / HIP: Implemented, compiled, Parity Oracle tested; awaiting physical AMD GPU runs.
 - Apple Metal: Implemented, CI-compiled on macOS Apple Silicon, Parity Oracle tested; awaiting physical Apple Silicon runs.
 
@@ -56,14 +58,21 @@ cd oktin
 ```
 Pass `--cpu` or `--cuda` to `./install.sh` to override auto-detection.
 
+## Measured Reference Benchmarks (v0.1.3, RTX 3050 Laptop GPU, 4 GiB, Q4, 3-run median)
+
+- `qwen2.5-coder-1.5b`: short `p50 TTFT 35.53 ms`, 167.28 tok/s (CPU 67.0 °C); long (~256 tok) `p50 TTFT 204.67 ms` (2.94× faster), 129.36 tok/s (CPU 75.0 °C).
+- `qwen2.5-3b-instruct`: short `p50 TTFT 70.56 ms`, 90.86 tok/s (CPU 73.0 °C); long (~256 tok) `p50 TTFT 459.33 ms` (2.76× faster), 72.63 tok/s (CPU 82.0 °C).
+- Thermal fix: `cudaDeviceScheduleBlockingSync` default + Elastic Governor `prefill_chunk >= 32` floor lowered laptop CPU temperatures by 13–27 °C.
+
 ## Self-Verification Commands
 
-Instead of relying on cherry-picked benchmark charts, run these built-in checks on your own hardware:
+Run these built-in checks on your own hardware:
 
 ```bash
-oktin doctor --reprobe       # Inspect hardware profile, SIMD ISA, and memory bandwidth
-oktin parity --all-backends  # Run the 18-op Canonical Parity Oracle across compiled backends
-oktin zdr --check --json     # Confirm Zero Data Retention posture
+oktin doctor --reprobe --json  # Inspect hardware profile, SIMD ISA, and GPU (oktin.doctor.v1)
+oktin parity --all-backends    # Run the 18-op Canonical Parity Oracle across compiled backends
+oktin zdr --check --json       # Confirm Zero Data Retention posture
+./scripts/verify_hardware.sh   # Generate sanitized JSON + Markdown receipt
 ```
 
 ## Four Integration Surfaces
@@ -91,7 +100,7 @@ oktin zdr --check --json     # Confirm Zero Data Retention posture
 
 4. Optional Loopback HTTP/SSE Gateway (`oktin-edge`):
    - Compatible routes: `POST /v1/chat/completions` (OpenAI), `POST /v1/messages` and `POST /v1/messages/count_tokens` (Anthropic), `POST /v1/mode`, `POST /v1/trim`, `GET /v1/models`, `GET /v1/metering`, `GET /health`, `GET /metrics` (localhost-only).
-   - Hardening: 16 MiB body cap (`HTTP 413`), header count/size cap (`HTTP 431`), Bearer auth (`--no-auth-loopback` for localhost only), rate limiting, SSE cancel watchers, `502`/SSE error propagation, and per-request sampling isolation.
+   - Hardening: 16 MiB body cap (`HTTP 413`), header count/size cap (`HTTP 431`), transport admission control (`--max-connections`, default `256`, `HTTP 503`), strict `Transfer-Encoding` (`501`) / `Content-Length` (`400`), cross-origin CSRF guard (`403`) in `--no-auth-loopback`, Bearer auth, rate limiting, SSE cancel watchers, `502`/SSE error propagation, and per-request sampling isolation.
 
 ## Strict 4-Tier Architecture DAG
 
@@ -108,7 +117,7 @@ Enforced automatically by `crates/oktin-engine/tests/workspace_dag.rs`:
 - `ephemeral`: Everything in `strict` plus active device zeroization and `mlock` hint.
 - `standard` (explicit opt-in): Allows opt-in `--allow-kv-spill`, `--allow-runs-log` (stateless timings/counters only, zero prompt/reply text), and `--allow-prefix-cache`.
 - Set `OKTIN_OFFLINE=1` to block all outbound network pulls.
-- IPC uses a private `0600` Unix Domain Socket on Unix (no open TCP ports by default) and constant-time token auth on Windows loopback.
+- IPC uses a private `$XDG_RUNTIME_DIR/oktin/oktin.sock` (`0700` dir / `0600` socket) with symlink/UID checks on Unix (no open TCP ports by default) and constant-time token auth on Windows loopback.
 
 ## Community & Support
 

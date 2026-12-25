@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Changelog — Oktin</title>
-  <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.2." />
+  <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.3." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
   <meta name="theme-color" content="#ffffff" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oktin Labs" />
   <meta property="og:title" content="Changelog — Oktin" />
-  <meta property="og:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.2." />
+  <meta property="og:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.3." />
   <meta property="og:url" content="https://oktin-labs.github.io/changelog/" />
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -25,7 +25,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Changelog — Oktin" />
-  <meta name="twitter:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.2." />
+  <meta name="twitter:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.3." />
   <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -36,7 +36,7 @@
     {
       "@type": "CollectionPage",
       "name": "Oktin Changelog",
-      "description": "Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.2.",
+      "description": "Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.3.",
       "url": "https://oktin-labs.github.io/changelog/",
       "isPartOf": {
         "@id": "https://oktin-labs.github.io/#website"
@@ -109,13 +109,36 @@
         <ol class="changelog">
           <li class="cl-item">
             <div class="cl-meta">
-              <span class="cl-ver">v0.1.2 <span class="cl-latest">Latest</span></span>
+              <span class="cl-ver">v0.1.3 <span class="cl-latest">Latest</span></span>
+              <time datetime="2026-12-26">Dec 26, 2026</time>
+            </div>
+            <div class="cl-body">
+              <h3>Mini-LLM-BLAS CUDA prefill, thermal governor, ZDR &amp; supply-chain hardening</h3>
+              <p><strong>Added</strong></p>
+              <ul>
+                <li>Mini-LLM-BLAS prefill kernels: <code>oktin_mini_blas_q4_dp4a_prefill</code> (<code>1.86×–4.80×</code> faster, up to <code>9.25 TF/s</code>) and <code>oktin_mini_blas_bf16_prefill_gemm</code> (<code>1.45×–1.73×</code> faster).</li>
+                <li>Pure-JSON <code>oktin doctor --reprobe --json</code> (<code>oktin.doctor.v1</code>), zero-dep ZDR-safe logger (<code>oktin_log!</code>), and ZDR canary test.</li>
+                <li><code>oktin-edge</code> transport admission control (<code>--max-connections</code>, default <code>256</code>, HTTP <code>503</code> when full) and cross-origin CSRF guard (<code>403</code>) in loopback mode.</li>
+                <li>Deterministic CycloneDX 1.5 SBOM (<code>scripts/generate_sbom.py</code>), SLSA build provenance (<code>attest-build-provenance@v2</code>), fail-closed SHA-256 verification in installers, and <code>--locked</code> CI/release builds.</li>
+                <li>Sanitized hardware receipt generator (<code>scripts/verify_hardware.sh</code>), Benchmark Receipt issue template, Reproducibility guide, and Hugging Face Local Apps guide (PR #3133).</li>
+              </ul>
+              <p><strong>Fixed</strong></p>
+              <ul>
+                <li>Switched CUDA default sync to <code>cudaDeviceScheduleBlockingSync</code> (<code>OKTIN_CUDA_SPIN=1</code> opt-in) with adaptive <code>128</code>-token prefill chunking and governor <code>prefill_chunk &gt;= 32</code> floor, cutting laptop CPU temperatures by <strong>13–27 °C</strong> and improving 256-token TTFT by <strong>2.76×–2.94×</strong> on RTX 3050 Laptop GPU.</li>
+                <li>Replaced hardcoded <code>/tmp/oktin.sock</code> with private XDG/UID directory resolution (<code>0700</code> dir / <code>0600</code> socket) and symlink/UID checks.</li>
+                <li>Removed all production <code>#[allow(...)]</code> pragmas (<code>0</code> remaining), fixed CUDA <code>RunReceipt</code> VRAM/RSS reporting, and rejected unwired GPU policies explicitly.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="cl-item">
+            <div class="cl-meta">
+              <span class="cl-ver">v0.1.2</span>
               <time datetime="2026-12-25">Dec 25, 2026</time>
             </div>
             <div class="cl-body">
               <h3>Pure headless engine, smaller binaries, and embedder text API</h3>
               <ul>
-                <li>Removed all UI/chat bloat; upgraded to Rust Edition 2024 with <code>lto = "fat"</code> and <code>panic = "abort"</code> (<strong>1.2 MB</strong> CPU / <strong>1.5 MB</strong> CUDA).</li>
+                <li>Removed all UI/chat bloat; upgraded to Rust Edition 2024 with <code>lto = "fat"</code> and <code>panic = "abort"</code> (<strong>1.13 MiB</strong> CPU / <strong>1.50 MiB</strong> CUDA).</li>
                 <li>Enforced strict 4-tier monotonic dependency DAG and Zero Data Retention <code>strict</code> mode by default.</li>
                 <li>Added 18-op Canonical Parity Oracle across CPU, CUDA, Vulkan 1.3 (SPIR-V validated), ROCm/HIP, and Metal.</li>
                 <li>Added <code>OktinEngine::generate_text()</code>, C-ABI <code>oktin_engine_generate_text()</code> with <code>catch_unwind</code>, and hardened <code>oktin-edge</code> error &amp; sampling isolation.</li>
@@ -195,7 +218,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Dual-licensed under MIT OR Apache-2.0.</span>
+        <span>Dual-licensed under Apache-2.0 OR MIT.</span>
         <span><a href="https://github.com/oktin-labs">github.com/oktin-labs</a></span>
       </div>
     </div>
