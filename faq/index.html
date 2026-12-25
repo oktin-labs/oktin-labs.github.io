@@ -190,11 +190,11 @@
           </details>
           <details>
             <summary>Does Oktin need Python or Docker?</summary>
-            <p>No. Oktin compiles to a single standalone binary (1.13 MiB for CPU-only or 1.50 MiB with NVIDIA CUDA and NVRTC) and reads standard Hugging Face SafeTensors files directly.</p>
+            <p>No. Oktin compiles to a single standalone binary (1.13 MiB for CPU-only or 1.50 MiB with NVIDIA CUDA and NVRTC, which dynamically loads your host driver) and reads standard decoder-only Hugging Face SafeTensors files directly (excluding AWQ/GPTQ, PEFT adapters, and custom auto_map code).</p>
           </details>
           <details>
             <summary>Do I need to convert models before running them?</summary>
-            <p>No. Oktin memory-maps SafeTensors files directly with path-traversal protection and a 100 MiB header cap. An optional .oktin cache file can speed up restarts with integrity checking (--verify-cache).</p>
+            <p>No. Oktin memory-maps standard decoder-only SafeTensors files directly (Llama, Qwen2/2.5, Mistral, Gemma-style) with path-traversal protection and a 100 MiB header cap. Pre-quantized packed checkpoints (AWQ/GPTQ), PEFT adapters, vision/diffusion models, and custom auto_map Python code are outside scope. An optional .oktin cache file can speed up restarts with integrity checking (--verify-cache).</p>
           </details>
           <details>
             <summary>Are my prompts or replies saved anywhere?</summary>

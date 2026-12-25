@@ -1,6 +1,6 @@
 # Oktin
 
-> Pure, headless LLM inference engine written in Rust. Load Hugging Face SafeTensors directly and generate text with a 1.13 MiB CPU binary (1.50 MiB with NVIDIA CUDA + NVRTC), 30 crates, zero cargo-audit vulnerabilities, Zero Data Retention strict mode by default, and Apache-2.0 OR MIT licensing.
+> Headless LLM inference engine (Rust runtime + native GPU kernels). Load standard decoder-only Hugging Face SafeTensors directly with a 1.13 MiB CPU binary (1.50 MiB CUDA+NVRTC, dynamically loads host driver), 30 crates, zero cargo-audit vulnerabilities, Zero Data Retention strict mode by default, and Apache-2.0 OR MIT licensing.
 
 ## Pages
 

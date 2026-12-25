@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Documentation — Oktin</title>
-  <meta name="description" content="Install Oktin and embed pure Rust LLM inference via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
+  <meta name="description" content="Install Oktin and embed LLM inference (Rust runtime + native GPU kernels) via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
   <meta name="theme-color" content="#ffffff" />
@@ -219,7 +219,10 @@ lib.oktin_engine_free(handle)</code></pre>
           <div class="term-window">
             <div class="term-header"><span>bash</span><span>oktin-edge</span></div>
             <div class="code-panel">
-              <pre><code>oktin serve --model &lt;model_path&gt; --device auto --quant q4
+              <pre><code># Terminal 1: start the Oktin inference daemon
+oktin serve --model &lt;model_path&gt; --device auto --quant q4
+
+# Terminal 2: start the local OpenAI/Anthropic HTTP gateway
 oktin-edge --bind 127.0.0.1:8080 --no-auth-loopback
 
 # Routes:

@@ -13,7 +13,7 @@ Oktin is a pure, headless LLM inference engine written in Rust. Its scope is int
 ## Verified Footprint & Supply Chain
 
 - Release binary (`oktin`, CPU-only): 1.13 MiB (1,183,696 B)
-- Release binary (`oktin`, with NVIDIA CUDA + NVRTC): 1.50 MiB (1,578,688 B)
+- Release binary (`oktin`, with NVIDIA CUDA + NVRTC; dynamically loads host driver): 1.50 MiB (1,578,688 B)
 - C-ABI shared library (`liboktin_ffi.so`): 773 KiB (791,200 B)
 - Optional HTTP/SSE gateway (`oktin-edge`): 465 KiB (476,024 B)
 - Workspace dependencies: 30 crates total
@@ -23,7 +23,8 @@ Oktin is a pure, headless LLM inference engine written in Rust. Its scope is int
 
 ## Model Loading & Quantization
 
-- Reads Hugging Face `SafeTensors` files directly via memory mapping, with sharded path-traversal blocking and a 100 MiB header cap.
+- Reads standard decoder-only Hugging Face `SafeTensors` files (Llama, Qwen2/2.5, Mistral, Gemma-style) directly via memory mapping, with sharded path-traversal blocking and a 100 MiB header cap.
+- Excludes pre-quantized packed checkpoints (`AWQ`/`GPTQ`), `PEFT` adapters, vision/diffusion models, and custom `auto_map` Python code.
 - Zero pickle execution.
 - Optional `.oktin` cache file for faster restarts, with opt-in integrity checking (`--verify-cache` / `OKTIN_VERIFY_CACHE=1`).
 - Supports 2-bit to 8-bit weight quantization ladder and compressed KV caching (`bf16`, `q8`, `k8v4`, `turbo`) that adapts to available RAM/VRAM.
