@@ -12,10 +12,33 @@
   const syncThemeLabel = () => {
     if (!themeBtn) return;
     const isDark = root.getAttribute("data-theme") === "dark";
-    themeBtn.textContent = isDark ? "Light" : "Dark";
     themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
   };
   syncThemeLabel();
+
+  // Live GitHub Stars count (cached in sessionStorage with static fallback)
+  const starsEl = document.getElementById("gh-stars");
+  if (starsEl) {
+    const cacheKey = "oktin-gh-stars";
+    const cached = sessionStorage.getItem(cacheKey);
+    if (cached) {
+      starsEl.textContent = cached;
+    } else {
+      fetch("https://api.github.com/repos/oktin-labs/oktin")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && typeof data.stargazers_count === "number") {
+            const count =
+              data.stargazers_count >= 1000
+                ? `${(data.stargazers_count / 1000).toFixed(1)}k`
+                : String(data.stargazers_count);
+            starsEl.textContent = count;
+            sessionStorage.setItem(cacheKey, count);
+          }
+        })
+        .catch(() => {});
+    }
+  }
 
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
