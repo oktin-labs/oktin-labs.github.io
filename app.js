@@ -1,8 +1,15 @@
 (() => {
   "use strict";
 
-  // Theme toggle (light default, dark optional, saved in localStorage)
+  // Theme toggle (dark default, follows system prefers-color-scheme, saved in localStorage)
   const root = document.documentElement;
+  const prefersLight = () =>
+    window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+  const currentTheme = () => {
+    const attr = root.getAttribute("data-theme");
+    if (attr === "dark" || attr === "light") return attr;
+    return prefersLight() ? "light" : "dark";
+  };
   const saved = localStorage.getItem("oktin-theme");
   if (saved === "dark" || saved === "light") {
     root.setAttribute("data-theme", saved);
@@ -11,7 +18,7 @@
   const themeBtn = document.getElementById("theme-toggle");
   const syncThemeLabel = () => {
     if (!themeBtn) return;
-    const isDark = root.getAttribute("data-theme") === "dark";
+    const isDark = currentTheme() === "dark";
     themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
   };
   syncThemeLabel();
@@ -42,7 +49,7 @@
 
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      const next = currentTheme() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       localStorage.setItem("oktin-theme", next);
       syncThemeLabel();

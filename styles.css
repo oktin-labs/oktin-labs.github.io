@@ -1,32 +1,5 @@
 /* Oktin — Clean Open-Source Documentation & Landing Theme (Light default + Dark toggle) */
 :root {
-  color-scheme: light;
-  --bg: #ffffff;
-  --bg-alt: #f8fafc;
-  --surface: #ffffff;
-  --border: #e5e7eb;
-  --border-strong: #d1d5db;
-  --text: #111827;
-  --text-muted: #4b5563;
-  --text-dim: #6b7280;
-  --btn-bg: #111827;
-  --btn-fg: #ffffff;
-  --term-bg: #111318;
-  --term-bar: #1a1d24;
-  --term-border: #262a33;
-  --term-fg: #f3f4f6;
-  --term-muted: #9ca3af;
-  --badge-bg: #f3f4f6;
-  --badge-fg: #374151;
-  --ok: #10b981;
-  --info: #3b82f6;
-  --warn: #f59e0b;
-  --max-w: 1080px;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-}
-
-html[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0b0d10;
   --bg-alt: #101318;
@@ -45,6 +18,56 @@ html[data-theme="dark"] {
   --term-muted: #9ca3af;
   --badge-bg: #1c212a;
   --badge-fg: #d1d5db;
+  --ok: #10b981;
+  --info: #3b82f6;
+  --warn: #f59e0b;
+  --max-w: 1080px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-alt: #f8fafc;
+    --surface: #ffffff;
+    --border: #e5e7eb;
+    --border-strong: #d1d5db;
+    --text: #111827;
+    --text-muted: #4b5563;
+    --text-dim: #6b7280;
+    --btn-bg: #111827;
+    --btn-fg: #ffffff;
+    --term-bg: #111318;
+    --term-bar: #1a1d24;
+    --term-border: #262a33;
+    --term-fg: #f3f4f6;
+    --term-muted: #9ca3af;
+    --badge-bg: #f3f4f6;
+    --badge-fg: #374151;
+  }
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-alt: #f8fafc;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --text-dim: #6b7280;
+  --btn-bg: #111827;
+  --btn-fg: #ffffff;
+  --term-bg: #111318;
+  --term-bar: #1a1d24;
+  --term-border: #262a33;
+  --term-fg: #f3f4f6;
+  --term-muted: #9ca3af;
+  --badge-bg: #f3f4f6;
+  --badge-fg: #374151;
 }
 
 *,
@@ -431,10 +454,14 @@ pre code {
   padding: 0;
 }
 
-.icon-sun { display: none; }
-.icon-moon { display: block; }
-html[data-theme="dark"] .icon-sun { display: block; }
-html[data-theme="dark"] .icon-moon { display: none; }
+.icon-sun { display: block; }
+.icon-moon { display: none; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .icon-sun { display: none; }
+  :root:not([data-theme="dark"]) .icon-moon { display: block; }
+}
+html[data-theme="light"] .icon-sun { display: none; }
+html[data-theme="light"] .icon-moon { display: block; }
 
 .menu-toggle {
   display: none;
