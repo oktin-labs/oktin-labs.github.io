@@ -233,6 +233,130 @@ pre code {
   color: var(--text);
 }
 
+.nav-links a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Subpage Header & Breadcrumb */
+.page-header {
+  padding: 3.25rem 0 2.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  margin-bottom: 0.85rem;
+}
+
+.breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.page-header h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.9rem, 4vw, 2.65rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 64ch;
+}
+
+/* Explore Navigation Cards (Home) */
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none !important;
+  color: var(--text);
+}
+
+.explore-card:hover {
+  border-color: var(--border-strong);
+}
+
+.explore-card strong {
+  font-size: 1.04rem;
+}
+
+.explore-card span {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.doc-block {
+  margin-bottom: 2.75rem;
+}
+
+.doc-block:last-child {
+  margin-bottom: 0;
+}
+
+.doc-block h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+}
+
+.doc-block h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.06rem;
+}
+
+.doc-block p {
+  margin: 0 0 0.9rem;
+  color: var(--text-muted);
+}
+
+.not-found {
+  padding: 5.5rem 0;
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 0 0.75rem;
+}
+
+.not-found p {
+  color: var(--text-muted);
+  margin: 0 auto 1.75rem;
+  max-width: 48ch;
+}
+
 .icon-btn {
   display: inline-flex;
   align-items: center;

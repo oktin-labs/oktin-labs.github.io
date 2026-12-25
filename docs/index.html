@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation — Oktin</title>
+  <meta name="description" content="Install Oktin and embed pure Rust LLM inference via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Oktin Labs" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://oktin-labs.github.io/docs/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon.png" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://oktin-labs.github.io/llms.txt" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Oktin Labs" />
+  <meta property="og:title" content="Documentation — Oktin" />
+  <meta property="og:description" content="Install Oktin and embed pure Rust LLM inference via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
+  <meta property="og:url" content="https://oktin-labs.github.io/docs/" />
+  <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Oktin — Run local LLMs in pure Rust" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Documentation — Oktin" />
+  <meta name="twitter:description" content="Install Oktin and embed pure Rust LLM inference via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
+  <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
+
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Oktin Documentation \u2014 Install, CLI, Rust SDK, C-ABI, and HTTP API",
+      "description": "Complete guide to installing, running, and embedding Oktin via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic gateway (oktin-edge).",
+      "url": "https://oktin-labs.github.io/docs/",
+      "author": {
+        "@type": "Organization",
+        "name": "Oktin Labs",
+        "url": "https://github.com/oktin-labs"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://oktin-labs.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation",
+          "item": "https://oktin-labs.github.io/docs/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Oktin home">
+        <span class="logo-tile logo-tile-sm">
+          <img src="/assets/logo.png" width="182" height="240" alt="Oktin" />
+        </span>
+        <span>oktin</span>
+      </a>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="/docs/" aria-current="page">Docs</a></li>
+        <li><a href="/backends/">Backends</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="stars-pill" href="https://github.com/oktin-labs/oktin" aria-label="Star Oktin on GitHub">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span class="stars-sep" aria-hidden="true"></span>
+          <svg class="star-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
+          <span id="gh-stars">12</span>
+        </a>
+        <button class="icon-btn theme-icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Documentation</span></nav>
+        <h1>Documentation</h1>
+        <p>Everything needed to install Oktin, verify your hardware, and embed it via CLI, Rust, C-ABI, or HTTP/SSE.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="doc-block" id="install">
+          <h2>1. Install</h2>
+          <p>Pre-built binaries are available for Linux (x86_64, ARM64), macOS Apple Silicon, and Windows (x86_64, ARM64).</p>
+          <div class="install-box" style="max-width: 100%;" data-tabs>
+            <div class="install-tabs" role="tablist" aria-label="Install method">
+              <button role="tab" id="d-unix" aria-selected="true" aria-controls="dp-unix">Linux / macOS</button>
+              <button role="tab" id="d-win" aria-selected="false" aria-controls="dp-win" tabindex="-1">Windows PowerShell</button>
+              <button role="tab" id="d-src" aria-selected="false" aria-controls="dp-src" tabindex="-1">Build from Source</button>
+            </div>
+            <div class="code-panel" role="tabpanel" id="dp-unix" aria-labelledby="d-unix">
+              <pre><code>curl -fsSL https://raw.githubusercontent.com/oktin-labs/oktin/main/install.sh | bash</code></pre>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="code-panel" role="tabpanel" id="dp-win" aria-labelledby="d-win" hidden>
+              <pre><code>irm https://raw.githubusercontent.com/oktin-labs/oktin/main/install.ps1 | iex</code></pre>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <div class="code-panel" role="tabpanel" id="dp-src" aria-labelledby="d-src" hidden>
+              <pre><code>git clone https://github.com/oktin-labs/oktin.git && cd oktin && ./install.sh
+# Optional flags: --cpu or --cuda</code></pre>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-block" id="cli">
+          <h2>2. Headless CLI</h2>
+          <p>Every command ships with built-in <code>--help</code> and scriptable <code>--json</code> output.</p>
+          <div class="term-window">
+            <div class="term-header"><span>cli</span><span>oktin</span></div>
+            <div class="code-panel">
+              <pre><code>oktin doctor --reprobe                 # inspect hardware and memory bandwidth
+oktin parity --all-backends            # 18-op Canonical Parity Oracle check
+oktin zdr --check --json               # audit Zero Data Retention posture
+oktin pull &lt;org/model&gt;                 # download Hugging Face SafeTensors
+oktin run &lt;org/model&gt; "Hello world"    # generate text directly
+echo "Summarize this." | oktin         # pipe stdin directly
+oktin serve --model &lt;path&gt; --device auto --quant q4
+oktin help serve                       # per-command help</code></pre>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-block" id="rust-sdk">
+          <h2>3. Rust SDK (<code>oktin-engine</code>)</h2>
+          <p>In-process pure-Rust engine with zero CLI parsing, zero HTTP server, and cooperative cancellation.</p>
+          <div class="term-window">
+            <div class="term-header"><span>rust</span><span>oktin-engine</span></div>
+            <div class="code-panel">
+              <pre><code>use oktin_engine::{DevicePolicy, EngineGovernorMode, GenerateParams, KvMode, OktinEngine};
+use oktin_protocol::TokenEvent;
+use std::sync::{atomic::AtomicBool, Arc};
+
+let engine = OktinEngine::builder()
+    .model_path("&lt;model_path&gt;")
+    .device(DevicePolicy::Auto)
+    .governor(EngineGovernorMode::Auto)
+    .kv_quant(KvMode::K8V4)
+    .build()?;
+
+engine.generate_text(
+    "Explain Rust ownership.",
+    &amp;GenerateParams::default(),
+    Arc::new(AtomicBool::new(false)),
+    |ev| {
+        if let TokenEvent::Delta { text, .. } = ev {
+            print!("{text}");
+        }
+    },
+)?;</code></pre>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-block" id="c-abi">
+          <h2>4. C-ABI (<code>oktin-ffi</code>)</h2>
+          <p>Compiles to <code>cdylib</code> and <code>staticlib</code> (777 KB <code>liboktin_ffi.so</code>) with <code>include/oktin.h</code> for Python, Go, Node, Bun, Swift, Zig, and C#. All 8 exported functions are wrapped in <code>catch_unwind</code>:</p>
+          <p><code>oktin_abi_version</code>, <code>oktin_engine_load</code>, <code>oktin_engine_generate</code>, <code>oktin_engine_generate_text</code>, <code>oktin_engine_cancel</code>, <code>oktin_engine_trim</code>, <code>oktin_engine_stats_json</code>, <code>oktin_engine_free</code>.</p>
+          <div class="term-window">
+            <div class="term-header"><span>python</span><span>ctypes</span></div>
+            <div class="code-panel">
+              <pre><code>import ctypes, sys
+
+CB = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_void_p)
+lib = ctypes.CDLL("./target/release/liboktin_ffi.so")
+lib.oktin_engine_load.restype = ctypes.c_void_p
+handle = lib.oktin_engine_load(b"&lt;model_path&gt;", b"auto", b"k8v4")
+
+@CB
+def on_token(_id, text, _user):
+    if text:
+        sys.stdout.write(text.decode("utf-8", errors="replace"))
+        sys.stdout.flush()
+    return 1
+
+lib.oktin_engine_generate_text(handle, b"Explain Rust ownership.", 64, 0.0, on_token, None)
+lib.oktin_engine_free(handle)</code></pre>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-block" id="http-gateway">
+          <h2>5. HTTP/SSE Gateway (<code>oktin-edge</code>)</h2>
+          <p>Optional 451 KB loopback gateway for OpenAI and Anthropic clients with 16 MiB body cap (<code>413</code>), header limits (<code>431</code>), <code>502</code>/SSE error propagation, and per-request sampling isolation.</p>
+          <div class="term-window">
+            <div class="term-header"><span>bash</span><span>oktin-edge</span></div>
+            <div class="code-panel">
+              <pre><code>oktin serve --model &lt;model_path&gt; --device auto --quant q4
+oktin-edge --bind 127.0.0.1:8080 --no-auth-loopback
+
+# Routes:
+#   POST /v1/chat/completions
+#   POST /v1/messages
+#   POST /v1/messages/count_tokens
+#   POST /v1/mode   ·   POST /v1/trim
+#   GET  /health    ·   GET  /metrics (localhost-only)</code></pre>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-block" id="architecture">
+          <h2>6. Architecture &amp; Zero Data Retention</h2>
+          <div class="arch-grid">
+            <div class="arch-card">
+              <h3>Strict 4-tier DAG</h3>
+              <ul>
+                <li><strong>Tier 0:</strong> <code>oktin-protocol</code>, <code>oktin-hw</code>, <code>oktin-kv</code>, <code>oktin-loader</code>, <code>oktin-quant</code>, <code>oktin-scheduler</code>, <code>oktin-ipc</code></li>
+                <li><strong>Tier 1:</strong> <code>oktin-backend</code> (18-op trait &amp; Parity Oracle), <code>oktin-tokenizer</code></li>
+                <li><strong>Tier 2:</strong> <code>oktin-core</code>, <code>oktin-cuda</code>, <code>oktin-rocm</code>, <code>oktin-metal</code>, <code>oktin-vulkan</code></li>
+                <li><strong>Tier 3:</strong> <code>oktin-engine</code>, <code>oktin-ffi</code>, <code>oktin-daemon</code>, <code>sidecars/oktin-edge</code></li>
+              </ul>
+            </div>
+            <div class="arch-card">
+              <h3>ZDR modes</h3>
+              <ul>
+                <li><strong><code>strict</code> (default):</strong> No disk KV spill, no run logs, no cross-request prefix reuse, volatile buffer zeroing.</li>
+                <li><strong><code>ephemeral</code>:</strong> Adds active device zeroization and <code>mlock</code> hint.</li>
+                <li><strong><code>standard</code> (opt-in):</strong> Allows explicit flags for KV spill, stateless telemetry, or prefix cache.</li>
+                <li><strong>Offline lock:</strong> Set <code>OKTIN_OFFLINE=1</code> to block all outbound downloads.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <span class="logo-tile logo-tile-sm">
+              <img src="/assets/logo.png" width="182" height="240" alt="" />
+            </span>
+            <span>Oktin Labs</span>
+          </a>
+          <p class="footer-desc">Independent systems lab building small, fast, private AI infrastructure in Rust.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/docs/">Documentation</a></li>
+            <li><a href="/backends/">Backends</a></li>
+            <li><a href="/changelog/">Changelog</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Repository</h3>
+          <ul>
+            <li><a href="https://github.com/oktin-labs/oktin">Source Code</a></li>
+            <li><a href="https://github.com/oktin-labs/oktin/releases">Releases</a></li>
+            <li><a href="https://github.com/oktin-labs/oktin/discussions">Discussions</a></li>
+            <li><a href="https://github.com/sponsors/oktin-labs">Sponsors</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="https://github.com/oktin-labs/oktin/blob/main/SECURITY.md">Security</a></li>
+            <li><a href="/llms.txt">llms.txt</a></li>
+            <li><a href="/llms-full.txt">llms-full.txt</a></li>
+            <li><a href="/sitemap.xml">sitemap.xml</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Dual-licensed under MIT OR Apache-2.0.</span>
+        <span><a href="https://github.com/oktin-labs">github.com/oktin-labs</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
