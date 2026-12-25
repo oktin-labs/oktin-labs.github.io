@@ -1,24 +1,6 @@
 (() => {
   "use strict";
 
-  // Accessible mobile navigation toggle
-  const menuBtn = document.querySelector(".menu-toggle");
-  const navLinks = document.getElementById("primary-nav");
-  if (menuBtn && navLinks) {
-    menuBtn.addEventListener("click", () => {
-      const expanded = menuBtn.getAttribute("aria-expanded") === "true";
-      menuBtn.setAttribute("aria-expanded", String(!expanded));
-      navLinks.classList.toggle("is-open", !expanded);
-    });
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        menuBtn.setAttribute("aria-expanded", "false");
-        navLinks.classList.remove("is-open");
-      });
-    });
-  }
-
-  // Accessible ARIA tabs with arrow-key navigation
   document.querySelectorAll("[data-tabs]").forEach((container) => {
     const tabs = Array.from(container.querySelectorAll('[role="tab"]'));
     const panels = Array.from(container.querySelectorAll('[role="tabpanel"]'));
@@ -51,7 +33,6 @@
     });
   });
 
-  // One-click copy buttons on code blocks
   document.querySelectorAll(".code-block").forEach((block) => {
     const codeEl = block.querySelector("code");
     const btn = block.querySelector(".copy-btn");
