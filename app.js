@@ -1,6 +1,49 @@
 (() => {
   "use strict";
 
+  // Theme toggle (light default, dark optional, saved in localStorage)
+  const root = document.documentElement;
+  const saved = localStorage.getItem("oktin-theme");
+  if (saved === "dark" || saved === "light") {
+    root.setAttribute("data-theme", saved);
+  }
+
+  const themeBtn = document.getElementById("theme-toggle");
+  const syncThemeLabel = () => {
+    if (!themeBtn) return;
+    const isDark = root.getAttribute("data-theme") === "dark";
+    themeBtn.textContent = isDark ? "Light" : "Dark";
+    themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  syncThemeLabel();
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("oktin-theme", next);
+      syncThemeLabel();
+    });
+  }
+
+  // Mobile nav toggle
+  const menuBtn = document.querySelector(".menu-toggle");
+  const navLinks = document.getElementById("primary-nav");
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", () => {
+      const expanded = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", String(!expanded));
+      navLinks.classList.toggle("is-open", !expanded);
+    });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuBtn.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("is-open");
+      });
+    });
+  }
+
+  // Accessible tabs
   document.querySelectorAll("[data-tabs]").forEach((container) => {
     const tabs = Array.from(container.querySelectorAll('[role="tab"]'));
     const panels = Array.from(container.querySelectorAll('[role="tabpanel"]'));
@@ -33,9 +76,10 @@
     });
   });
 
-  document.querySelectorAll(".code-block").forEach((block) => {
-    const codeEl = block.querySelector("code");
-    const btn = block.querySelector(".copy-btn");
+  // One-click copy buttons
+  document.querySelectorAll(".code-panel").forEach((panel) => {
+    const codeEl = panel.querySelector("code");
+    const btn = panel.querySelector(".copy-btn");
     if (!codeEl || !btn) return;
 
     btn.addEventListener("click", async () => {
@@ -55,11 +99,9 @@
       }
       const prev = btn.textContent;
       btn.textContent = "Copied";
-      btn.classList.add("is-copied");
       setTimeout(() => {
         btn.textContent = prev;
-        btn.classList.remove("is-copied");
-      }, 1500);
+      }, 1400);
     });
   });
 })();
