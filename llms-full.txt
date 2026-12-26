@@ -33,7 +33,8 @@ Oktin is a pure, headless LLM inference engine written in Rust. Its scope is int
 
 Oktin separates implemented/compiled from hardware-validated:
 
-- CPU (x86_64 AVX-512, AVX2, scalar; ARM64 NEON): Implemented, tested, hardware-validated on x86_64.
+- CPU (x86_64 AVX-512, AVX2, scalar; ARM64 NEON/dotprod with `OnceLock`-cached dispatch): Implemented, tested, hardware-validated on x86_64; ARM64 CI-compiled awaiting physical hardware receipt.
+- SBC RAM budget (`oktin-hw`): `SharedDevice` OS reserve clamped to `[512, 2048] MiB` on `<= 8 GiB` systems (Raspberry Pi 4B/5, 2–8 GiB SBCs).
 - NVIDIA CUDA (Mini-LLM-BLAS Q4 DP4A/BF16 prefill, `cudaDeviceScheduleBlockingSync`, NVRTC probe): Implemented, tested, hardware-validated on RTX 3050 Laptop GPU (4 GiB).
 - Vulkan 1.3 (18/18 FP64-free SPIR-V shaders): Implemented, shader-validated with glslangValidator, live parity tested; awaiting community hardware receipts.
 - AMD ROCm / HIP: Implemented, compiled, Parity Oracle tested; awaiting physical AMD GPU runs.

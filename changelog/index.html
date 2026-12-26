@@ -120,12 +120,14 @@
                 <li>Pure-JSON <code>oktin doctor --reprobe --json</code> (<code>oktin.doctor.v1</code>), zero-dep ZDR-safe logger (<code>oktin_log!</code>), and ZDR canary test.</li>
                 <li><code>oktin-edge</code> transport admission control (<code>--max-connections</code>, default <code>256</code>, HTTP <code>503</code> when full) and cross-origin CSRF guard (<code>403</code>) in loopback mode.</li>
                 <li>Deterministic CycloneDX 1.5 SBOM (<code>scripts/generate_sbom.py</code>), SLSA build provenance (<code>attest-build-provenance@v2</code>), fail-closed SHA-256 verification in installers, and <code>--locked</code> CI/release builds.</li>
-                <li>Sanitized hardware receipt generator (<code>scripts/verify_hardware.sh</code>), Benchmark Receipt issue template, Reproducibility guide, and Hugging Face Local Apps guide (PR #3133).</li>
+                <li>ARM64 NEON / dotprod kernels (<code>dot_q4_g64_aarch64_dotprod</code>, <code>dot_q4_g64_aarch64_neon</code>, <code>dot_bf16_*_neon</code>, <code>dot_f32_f32_neon</code>) with <code>OnceLock</code>-cached feature detection (CI-compiled on <code>aarch64</code>, awaiting physical ARM64 receipt).</li>
+                <li>Sanitized hardware receipt generator (<code>scripts/verify_hardware.sh</code>), Benchmark Receipt issue template (including Raspberry Pi 4B), Reproducibility guide, and Hugging Face Local Apps guide (PR #3133).</li>
               </ul>
               <p><strong>Fixed</strong></p>
               <ul>
                 <li>Switched CUDA default sync to <code>cudaDeviceScheduleBlockingSync</code> (<code>OKTIN_CUDA_SPIN=1</code> opt-in) with adaptive <code>128</code>-token prefill chunking and governor <code>prefill_chunk &gt;= 32</code> floor, cutting laptop CPU temperatures by <strong>13–27 °C</strong> and improving 256-token TTFT by <strong>2.76×–2.94×</strong> on RTX 3050 Laptop GPU.</li>
                 <li>Replaced hardcoded <code>/tmp/oktin.sock</code> with private XDG/UID directory resolution (<code>0700</code> dir / <code>0600</code> socket) and symlink/UID checks.</li>
+                <li>Clamped <code>SharedDevice</code> OS reserve to <code>[512, 2048] MiB</code> on systems with <code>&lt;= 8 GiB</code> RAM (e.g., Raspberry Pi 4B/5) so small boards keep usable model memory.</li>
                 <li>Removed all production <code>#[allow(...)]</code> pragmas (<code>0</code> remaining), fixed CUDA <code>RunReceipt</code> VRAM/RSS reporting, and rejected unwired GPU policies explicitly.</li>
               </ul>
             </div>
