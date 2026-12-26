@@ -431,6 +431,8 @@ pre code {
   color: var(--text) !important;
   font-size: 0.85rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   text-decoration: none !important;
   font-variant-numeric: tabular-nums;
 }

@@ -23,24 +23,74 @@
   };
   syncThemeLabel();
 
-  // Live GitHub Stars count (cached in sessionStorage with static fallback)
+  // Live GitHub Stars count (stale-while-revalidate localStorage cache + shields.io fallback)
   const starsEl = document.getElementById("gh-stars");
   if (starsEl) {
-    const cacheKey = "oktin-gh-stars";
-    const cached = sessionStorage.getItem(cacheKey);
-    if (cached) {
-      starsEl.textContent = cached;
-    } else {
-      fetch("https://api.github.com/repos/oktin-labs/oktin")
+    const cacheKey = "oktin-gh-stars-v2";
+    const ttlMs = 10 * 60 * 1000;
+    const formatStars = (n) =>
+      n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(n);
+    const applyStars = (n) => {
+      if (!Number.isFinite(n) || n < 0) return false;
+      const label = formatStars(Math.floor(n));
+      starsEl.textContent = label;
+      const pill = starsEl.closest("a");
+      if (pill) {
+        pill.setAttribute("aria-label", `${label} stars on GitHub — Star Oktin`);
+      }
+      return true;
+    };
+
+    let cachedTs = 0;
+    try {
+      const raw = localStorage.getItem(cacheKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.count === "number") {
+          applyStars(parsed.count);
+          cachedTs = typeof parsed.ts === "number" ? parsed.ts : 0;
+        }
+      }
+    } catch {
+      // Ignore storage errors (private mode, disabled storage).
+    }
+
+    const fetchGitHubStars = () =>
+      fetch("https://api.github.com/repos/oktin-labs/oktin", {
+        headers: { Accept: "application/vnd.github+json" },
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) =>
+          data && typeof data.stargazers_count === "number"
+            ? data.stargazers_count
+            : null
+        )
+        .catch(() => null);
+
+    const fetchShieldsStars = () =>
+      fetch("https://img.shields.io/github/stars/oktin-labs/oktin.json")
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
-          if (data && typeof data.stargazers_count === "number") {
-            const count =
-              data.stargazers_count >= 1000
-                ? `${(data.stargazers_count / 1000).toFixed(1)}k`
-                : String(data.stargazers_count);
-            starsEl.textContent = count;
-            sessionStorage.setItem(cacheKey, count);
+          if (!data) return null;
+          const raw = String(data.value ?? data.message ?? "").trim();
+          const num = Number(raw.replace(/,/g, ""));
+          return Number.isFinite(num) ? num : null;
+        })
+        .catch(() => null);
+
+    if (Date.now() - cachedTs > ttlMs) {
+      fetchGitHubStars()
+        .then((count) => (count !== null ? count : fetchShieldsStars()))
+        .then((count) => {
+          if (count !== null && applyStars(count)) {
+            try {
+              localStorage.setItem(
+                cacheKey,
+                JSON.stringify({ count, ts: Date.now() })
+              );
+            } catch {
+              // Ignore storage quota errors.
+            }
           }
         })
         .catch(() => {});
