@@ -21,7 +21,7 @@
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Oktin — Run local LLMs in pure Rust" />
+  <meta property="og:image:alt" content="Oktin — Headless LLM inference engine in Rust" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Hardware & Backends — Oktin" />
@@ -117,17 +117,17 @@
           <div class="status-row">
             <strong>CPU (SIMD + scalar)</strong>
             <span class="status-pill"><span class="dot dot-ok" aria-hidden="true"></span>Hardware-validated</span>
-            <span class="status-note">Verified on x86_64 AVX-512/AVX2; ARM64 NEON CI-compiled.</span>
+            <span class="status-note">Verified on x86_64 AVX-512/AVX2; CI-compiled for ARM64 with runtime NEON/dotprod dispatch, awaiting physical ARM64 receipt.</span>
           </div>
           <div class="status-row">
             <strong>NVIDIA CUDA</strong>
             <span class="status-pill"><span class="dot dot-ok" aria-hidden="true"></span>Hardware-validated</span>
-            <span class="status-note">Native CUDA kernels with in-memory NVRTC probe and hybrid CPU/GPU offload.</span>
+            <span class="status-note">Native CUDA kernels with Mini-LLM-BLAS Q4 DP4A/BF16 prefill, <code>cudaDeviceScheduleBlockingSync</code> thermal fix, and NVRTC probe. Verified on RTX 3050 Laptop GPU (4 GiB).</span>
           </div>
           <div class="status-row">
             <strong>Vulkan 1.3</strong>
             <span class="status-pill"><span class="dot dot-info" aria-hidden="true"></span>Parity tested</span>
-            <span class="status-note">18 FP64-free SPIR-V shaders validated with <code>glslangValidator</code> and live parity tested.</span>
+            <span class="status-note">18/18 FP64-free SPIR-V shaders validated with <code>glslangValidator</code> and live parity tested; awaiting community hardware receipts.</span>
           </div>
           <div class="status-row">
             <strong>AMD ROCm / HIP</strong>
@@ -142,9 +142,19 @@
         </div>
 
         <p class="small-note">
-          Have AMD, Intel, ARM64, or Apple Silicon hardware? Submit your <code>oktin doctor --reprobe</code> and <code>oktin parity --all-backends</code> output via a
+          Have AMD, Intel, ARM64, or Apple Silicon hardware? Run <code>./scripts/verify_hardware.sh</code> (or <code>oktin doctor --reprobe --json</code> and <code>oktin parity --all-backends</code>) and submit your sanitized report via a
+          <a href="https://github.com/oktin-labs/oktin/issues/new?template=benchmark_receipt.yml">Benchmark Receipt</a> or
           <a href="https://github.com/oktin-labs/oktin/issues/new?template=hardware_report.yml">Hardware Report</a>.
         </p>
+
+        <div class="arch-card" style="margin-bottom: 1.5rem;">
+          <h3>Measured Reference Benchmarks (RTX 3050 Laptop GPU, 4 GiB, Q4, 3-run median)</h3>
+          <p style="color: var(--text-muted); margin: 0 0 0.75rem; font-size: 0.94rem;">All numbers below are from real hardware on Oktin <code>v0.1.3</code> with <code>cudaDeviceScheduleBlockingSync</code> and Elastic Governor (laptop CPU temperatures lowered <strong>13–27 °C</strong> vs spin-wait):</p>
+          <ul>
+            <li><strong><code>qwen2.5-coder-1.5b</code>:</strong> short <code>p50 TTFT 35.53 ms</code>, <strong>167.28 tok/s</strong> (CPU <code>67.0 °C</code>) · long (~256 tok) <code>p50 TTFT 204.67 ms</code> (<strong>2.94× faster</strong>), <strong>129.36 tok/s</strong> (CPU <code>75.0 °C</code>).</li>
+            <li><strong><code>qwen2.5-3b-instruct</code>:</strong> short <code>p50 TTFT 70.56 ms</code>, <strong>90.86 tok/s</strong> (CPU <code>73.0 °C</code>) · long (~256 tok) <code>p50 TTFT 459.33 ms</code> (<strong>2.76× faster</strong>), <strong>72.63 tok/s</strong> (CPU <code>82.0 °C</code>).</li>
+          </ul>
+        </div>
 
         <div class="arch-grid">
           <div class="arch-card">
@@ -201,7 +211,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Dual-licensed under MIT OR Apache-2.0.</span>
+        <span>Dual-licensed under Apache-2.0 OR MIT.</span>
         <span><a href="https://github.com/oktin-labs">github.com/oktin-labs</a></span>
       </div>
     </div>

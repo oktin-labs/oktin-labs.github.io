@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Documentation — Oktin</title>
-  <meta name="description" content="Install Oktin and embed pure Rust LLM inference via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
+  <meta name="description" content="Install Oktin and embed LLM inference (Rust runtime + native GPU kernels) via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
   <meta name="theme-color" content="#ffffff" />
@@ -16,16 +16,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oktin Labs" />
   <meta property="og:title" content="Documentation — Oktin" />
-  <meta property="og:description" content="Install Oktin and embed pure Rust LLM inference via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
+  <meta property="og:description" content="Install Oktin and embed LLM inference (Rust runtime + native GPU kernels) via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
   <meta property="og:url" content="https://oktin-labs.github.io/docs/" />
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Oktin — Run local LLMs in pure Rust" />
+  <meta property="og:image:alt" content="Oktin — Headless LLM inference engine in Rust" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Documentation — Oktin" />
-  <meta name="twitter:description" content="Install Oktin and embed pure Rust LLM inference via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
+  <meta name="twitter:description" content="Install Oktin and embed LLM inference (Rust runtime + native GPU kernels) via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
   <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -139,9 +139,10 @@
           <div class="term-window">
             <div class="term-header"><span>cli</span><span>oktin</span></div>
             <div class="code-panel">
-              <pre><code>oktin doctor --reprobe                 # inspect hardware and memory bandwidth
+              <pre><code>oktin doctor --reprobe --json          # inspect hardware, SIMD, and GPU (oktin.doctor.v1)
 oktin parity --all-backends            # 18-op Canonical Parity Oracle check
 oktin zdr --check --json               # audit Zero Data Retention posture
+./scripts/verify_hardware.sh           # generate sanitized benchmark receipt
 oktin pull &lt;org/model&gt;                 # download Hugging Face SafeTensors
 oktin run &lt;org/model&gt; "Hello world"    # generate text directly
 echo "Summarize this." | oktin         # pipe stdin directly
@@ -186,7 +187,7 @@ engine.generate_text(
 
         <div class="doc-block" id="c-abi">
           <h2>4. C-ABI (<code>oktin-ffi</code>)</h2>
-          <p>Compiles to <code>cdylib</code> and <code>staticlib</code> (777 KB <code>liboktin_ffi.so</code>) with <code>include/oktin.h</code> for Python, Go, Node, Bun, Swift, Zig, and C#. All 8 exported functions are wrapped in <code>catch_unwind</code>:</p>
+          <p>Compiles to <code>cdylib</code> and <code>staticlib</code> (773 KiB <code>liboktin_ffi.so</code>) with <code>include/oktin.h</code> for Python, Go, Node, Bun, Swift, Zig, and C#. All 8 exported functions are wrapped in <code>catch_unwind</code>:</p>
           <p><code>oktin_abi_version</code>, <code>oktin_engine_load</code>, <code>oktin_engine_generate</code>, <code>oktin_engine_generate_text</code>, <code>oktin_engine_cancel</code>, <code>oktin_engine_trim</code>, <code>oktin_engine_stats_json</code>, <code>oktin_engine_free</code>.</p>
           <div class="term-window">
             <div class="term-header"><span>python</span><span>ctypes</span></div>
@@ -214,11 +215,14 @@ lib.oktin_engine_free(handle)</code></pre>
 
         <div class="doc-block" id="http-gateway">
           <h2>5. HTTP/SSE Gateway (<code>oktin-edge</code>)</h2>
-          <p>Optional 451 KB loopback gateway for OpenAI and Anthropic clients with 16 MiB body cap (<code>413</code>), header limits (<code>431</code>), <code>502</code>/SSE error propagation, and per-request sampling isolation.</p>
+          <p>Optional 465 KiB loopback gateway for OpenAI and Anthropic clients with 16 MiB body cap (<code>413</code>), header limits (<code>431</code>), connection admission control (<code>--max-connections</code>, default <code>256</code>, HTTP <code>503</code>), cross-origin CSRF guard (<code>403</code>), <code>502</code>/SSE error propagation, and per-request sampling isolation.</p>
           <div class="term-window">
             <div class="term-header"><span>bash</span><span>oktin-edge</span></div>
             <div class="code-panel">
-              <pre><code>oktin serve --model &lt;model_path&gt; --device auto --quant q4
+              <pre><code># Terminal 1: start the Oktin inference daemon
+oktin serve --model &lt;model_path&gt; --device auto --quant q4
+
+# Terminal 2: start the local OpenAI/Anthropic HTTP gateway
 oktin-edge --bind 127.0.0.1:8080 --no-auth-loopback
 
 # Routes:
@@ -251,6 +255,8 @@ oktin-edge --bind 127.0.0.1:8080 --no-auth-loopback
                 <li><strong><code>ephemeral</code>:</strong> Adds active device zeroization and <code>mlock</code> hint.</li>
                 <li><strong><code>standard</code> (opt-in):</strong> Allows explicit flags for KV spill, stateless telemetry, or prefix cache.</li>
                 <li><strong>Offline lock:</strong> Set <code>OKTIN_OFFLINE=1</code> to block all outbound downloads.</li>
+                <li><strong>Private IPC:</strong> Uses <code>$XDG_RUNTIME_DIR/oktin/oktin.sock</code> (<code>0700</code> dir / <code>0600</code> socket) with symlink/UID checks.</li>
+                <li><strong>Supply chain:</strong> Deterministic CycloneDX 1.5 SBOM, SLSA build provenance, and fail-closed SHA-256 installers.</li>
               </ul>
             </div>
           </div>
@@ -300,7 +306,7 @@ oktin-edge --bind 127.0.0.1:8080 --no-auth-loopback
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Dual-licensed under MIT OR Apache-2.0.</span>
+        <span>Dual-licensed under Apache-2.0 OR MIT.</span>
         <span><a href="https://github.com/oktin-labs">github.com/oktin-labs</a></span>
       </div>
     </div>

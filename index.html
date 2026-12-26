@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Oktin — Run local LLMs in pure Rust</title>
-  <meta name="description" content="Oktin is a small, fast, private LLM inference engine written in Rust. 1.2 MB CPU binary (1.5 MB CUDA), direct SafeTensors loading, Zero Data Retention by default, and MIT OR Apache-2.0 license." />
+  <title>Oktin — Headless LLM inference engine in Rust</title>
+  <meta name="description" content="Oktin is a small, fast, private LLM inference engine (Rust runtime + native GPU kernels). 1.13 MiB CPU binary (1.50 MiB CUDA, loads host driver), direct SafeTensors loading, strict ZDR default, and Apache-2.0 OR MIT license." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
   <meta name="theme-color" content="#ffffff" />
@@ -15,17 +15,17 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oktin Labs" />
-  <meta property="og:title" content="Oktin — Run local LLMs in pure Rust" />
-  <meta property="og:description" content="Oktin is a small, fast, private LLM inference engine written in Rust. 1.2 MB CPU binary (1.5 MB CUDA), direct SafeTensors loading, Zero Data Retention by default, and MIT OR Apache-2.0 license." />
+  <meta property="og:title" content="Oktin — Headless LLM inference engine in Rust" />
+  <meta property="og:description" content="Oktin is a small, fast, private LLM inference engine (Rust runtime + native GPU kernels). 1.13 MiB CPU binary (1.50 MiB CUDA, loads host driver), direct SafeTensors loading, strict ZDR default, and Apache-2.0 OR MIT license." />
   <meta property="og:url" content="https://oktin-labs.github.io/" />
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Oktin — Run local LLMs in pure Rust" />
+  <meta property="og:image:alt" content="Oktin — Headless LLM inference engine in Rust" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Oktin — Run local LLMs in pure Rust" />
-  <meta name="twitter:description" content="Oktin is a small, fast, private LLM inference engine written in Rust. 1.2 MB CPU binary (1.5 MB CUDA), direct SafeTensors loading, Zero Data Retention by default, and MIT OR Apache-2.0 license." />
+  <meta name="twitter:title" content="Oktin — Headless LLM inference engine in Rust" />
+  <meta name="twitter:description" content="Oktin is a small, fast, private LLM inference engine (Rust runtime + native GPU kernels). 1.13 MiB CPU binary (1.50 MiB CUDA, loads host driver), direct SafeTensors loading, strict ZDR default, and Apache-2.0 OR MIT license." />
   <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -61,7 +61,7 @@
       "name": "Oktin",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux, Windows, macOS",
-      "softwareVersion": "0.1.2",
+      "softwareVersion": "0.1.3",
       "programmingLanguage": "Rust",
       "license": "https://opensource.org/licenses/MIT",
       "isAccessibleForFree": true,
@@ -117,8 +117,8 @@
     <section class="hero" id="top">
       <div class="container">
         <a class="release-pill" href="/changelog/">
-          <span class="release-tag">v0.1.2</span>
-          <span>Pure Rust headless inference &amp; C-ABI text API</span>
+          <span class="release-tag">v0.1.3</span>
+          <span>Mini-LLM-BLAS prefill, thermal governor, SBOM &amp; hardened ZDR</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
 
@@ -128,9 +128,9 @@
           </span>
         </div>
 
-        <h1>Run local LLMs in pure Rust.</h1>
+        <h1>Run local LLMs in Rust.</h1>
         <p class="hero-subtitle">
-          A 1.2 MB headless inference engine. Direct <code>SafeTensors</code> loading, private by default, and free under MIT OR Apache-2.0.
+          A 1.13 MiB headless inference engine (Rust runtime + native GPU kernels). Standard decoder-only <code>SafeTensors</code> loading, private by default, and free under Apache-2.0 OR MIT.
         </p>
 
         <div class="install-box" data-tabs id="install">
@@ -160,10 +160,10 @@
         </div>
 
         <div class="hero-meta">
-          <span>1.2 MB CPU · 1.5 MB CUDA</span>
+          <span>1.13 MiB CPU · 1.50 MiB CUDA</span>
           <span>30 crates · 0 audit vulns</span>
           <span>ZDR strict default</span>
-          <span>MIT OR Apache-2.0</span>
+          <span>Apache-2.0 OR MIT</span>
         </div>
       </div>
     </section>
@@ -179,17 +179,17 @@
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
             <h3>Tiny single binary</h3>
-            <p>1.2 MB CPU-only or 1.5 MB with CUDA and NVRTC. Only 30 crates with zero <code>cargo-audit</code> vulnerabilities.</p>
+            <p>1.13 MiB CPU-only or 1.50 MiB with CUDA/NVRTC (dynamically loads host NVIDIA driver). Only 30 crates with zero <code>cargo-audit</code> vulnerabilities.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
             <h3>Direct SafeTensors</h3>
-            <p>Memory-maps Hugging Face <code>SafeTensors</code> directly with no conversion step and zero pickle execution.</p>
+            <p>Memory-maps standard decoder-only Hugging Face <code>SafeTensors</code> directly (no GGUF conversion, zero pickle execution). Excludes <code>AWQ</code>/<code>GPTQ</code>, <code>PEFT</code>, and custom <code>auto_map</code>.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
             <h3>Private by default</h3>
-            <p>Zero Data Retention strict mode blocks disk KV spill and prompt logs, with a private <code>0600</code> Unix socket.</p>
+            <p>Zero Data Retention strict mode blocks disk KV spill and prompt logs, with a private <code>0700</code> / <code>0600</code> XDG Unix socket.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/></svg></div>
@@ -204,7 +204,7 @@
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></div>
             <h3>Permissive license</h3>
-            <p>Dual-licensed under <code>MIT OR Apache-2.0</code>. Build open-source or commercial software freely.</p>
+            <p>Dual-licensed under <code>Apache-2.0 OR MIT</code>. Build open-source or commercial software freely.</p>
           </article>
         </div>
       </div>
@@ -214,7 +214,7 @@
       <div class="container split">
         <div>
           <h2>Test it on your own machine.</h2>
-          <p style="color: var(--text-muted); margin-top: 0;">We skip cherry-picked benchmark charts because every CPU, GPU, and workload behaves differently. Verify everything locally.</p>
+          <p style="color: var(--text-muted); margin-top: 0;">We publish measured numbers for the hardware we physically test and encourage everyone to verify locally with <code>scripts/verify_hardware.sh</code>.</p>
           <ol class="steps">
             <li><span class="step-badge">1</span><div><h3>Check hardware &amp; parity</h3><p>Inspect SIMD flags, memory bandwidth, 18-op parity, and privacy defaults.</p></div></li>
             <li><span class="step-badge">2</span><div><h3>Pull a SafeTensors model</h3><p>Load directly from Hugging Face with no conversion step.</p></div></li>
@@ -224,7 +224,7 @@
         <div class="term-window">
           <div class="term-header"><span>terminal</span><span>self-verification</span></div>
           <div class="code-panel">
-            <pre><code>oktin doctor --reprobe
+            <pre><code>oktin doctor --reprobe --json
 oktin parity --all-backends
 oktin zdr --check --json
 
@@ -254,7 +254,7 @@ echo "Summarize this." | oktin</code></pre>
           </a>
           <a class="explore-card" href="/changelog/">
             <strong>Changelog &rarr;</strong>
-            <span>Release notes and architectural milestones from v0.1.0 to v0.1.2.</span>
+            <span>Release notes and architectural milestones from v0.1.0 to v0.1.3.</span>
           </a>
           <a class="explore-card" href="/faq/">
             <strong>FAQ &rarr;</strong>
@@ -306,7 +306,7 @@ echo "Summarize this." | oktin</code></pre>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Dual-licensed under MIT OR Apache-2.0.</span>
+        <span>Dual-licensed under Apache-2.0 OR MIT.</span>
         <span><a href="https://github.com/oktin-labs">github.com/oktin-labs</a></span>
       </div>
     </div>

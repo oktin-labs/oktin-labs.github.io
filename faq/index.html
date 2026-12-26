@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FAQ — Oktin</title>
-  <meta name="description" content="Direct answers about Oktin: pure Rust LLM inference, SafeTensors loading, Zero Data Retention privacy, GPU support, C-ABI embedding, and MIT OR Apache-2.0 licensing." />
+  <meta name="description" content="Direct answers about Oktin: Rust runtime + native GPU kernels, SafeTensors loading, Zero Data Retention privacy, GPU support, C-ABI embedding, and Apache-2.0 OR MIT licensing." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
   <meta name="theme-color" content="#ffffff" />
@@ -16,16 +16,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oktin Labs" />
   <meta property="og:title" content="FAQ — Oktin" />
-  <meta property="og:description" content="Direct answers about Oktin: pure Rust LLM inference, SafeTensors loading, Zero Data Retention privacy, GPU support, C-ABI embedding, and MIT OR Apache-2.0 licensing." />
+  <meta property="og:description" content="Direct answers about Oktin: Rust runtime + native GPU kernels, SafeTensors loading, Zero Data Retention privacy, GPU support, C-ABI embedding, and Apache-2.0 OR MIT licensing." />
   <meta property="og:url" content="https://oktin-labs.github.io/faq/" />
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Oktin — Run local LLMs in pure Rust" />
+  <meta property="og:image:alt" content="Oktin — Headless LLM inference engine in Rust" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="FAQ — Oktin" />
-  <meta name="twitter:description" content="Direct answers about Oktin: pure Rust LLM inference, SafeTensors loading, Zero Data Retention privacy, GPU support, C-ABI embedding, and MIT OR Apache-2.0 licensing." />
+  <meta name="twitter:description" content="Direct answers about Oktin: Rust runtime + native GPU kernels, SafeTensors loading, Zero Data Retention privacy, GPU support, C-ABI embedding, and Apache-2.0 OR MIT licensing." />
   <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -50,7 +50,7 @@
           "name": "Does Oktin need Python or Docker?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Oktin compiles to a single standalone binary (1.2 MB for CPU-only or 1.5 MB with NVIDIA CUDA and NVRTC) and reads standard Hugging Face SafeTensors files directly."
+            "text": "No. Oktin compiles to a single standalone binary (1.13 MiB for CPU-only or 1.50 MiB with NVIDIA CUDA and NVRTC) and reads standard Hugging Face SafeTensors files directly."
           }
         },
         {
@@ -66,7 +66,7 @@
           "name": "Are my prompts or replies saved anywhere?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Oktin defaults to strict Zero Data Retention mode: no KV disk spill, no run logs, no cross-request prefix cache reuse, and volatile zeroing of host buffers. IPC uses a private 0600 Unix domain socket with no open TCP ports by default."
+            "text": "No. Oktin defaults to strict Zero Data Retention mode: no KV disk spill, no run logs, no cross-request prefix cache reuse, and volatile zeroing of host buffers. IPC uses a private $XDG_RUNTIME_DIR/oktin/oktin.sock (0700 dir / 0600 socket) with symlink/UID checks and no open TCP ports by default."
           }
         },
         {
@@ -82,7 +82,7 @@
           "name": "Can I use Oktin in a commercial product?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Oktin is dual-licensed under MIT OR Apache-2.0, so you can use, modify, embed, and distribute it in personal, academic, or commercial software without copyleft obligations."
+            "text": "Yes. Oktin is dual-licensed under Apache-2.0 OR MIT, so you can use, modify, embed, and distribute it in personal, academic, or commercial software without copyleft obligations."
           }
         },
         {
@@ -103,10 +103,10 @@
         },
         {
           "@type": "Question",
-          "name": "Why are there no benchmark charts on this site?",
+          "name": "How do I verify performance on my own hardware?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Inference performance depends on your CPU instruction set, GPU memory bandwidth, quantization format, thermals, and workload. Run oktin doctor --reprobe, oktin parity --all-backends, and oktin zdr --check --json on your own hardware instead."
+            "text": "Inference performance depends on your CPU, GPU memory bandwidth, quantization format, thermals, and workload. We publish measured RTX 3050 Laptop GPU reference numbers on the Backends page, and you can run ./scripts/verify_hardware.sh or oktin doctor --reprobe --json, oktin parity --all-backends, and oktin zdr --check --json on your own machine."
           }
         },
         {
@@ -190,15 +190,15 @@
           </details>
           <details>
             <summary>Does Oktin need Python or Docker?</summary>
-            <p>No. Oktin compiles to a single standalone binary (1.2 MB for CPU-only or 1.5 MB with NVIDIA CUDA and NVRTC) and reads standard Hugging Face SafeTensors files directly.</p>
+            <p>No. Oktin compiles to a single standalone binary (1.13 MiB for CPU-only or 1.50 MiB with NVIDIA CUDA and NVRTC, which dynamically loads your host driver) and reads standard decoder-only Hugging Face SafeTensors files directly (excluding AWQ/GPTQ, PEFT adapters, and custom auto_map code).</p>
           </details>
           <details>
             <summary>Do I need to convert models before running them?</summary>
-            <p>No. Oktin memory-maps SafeTensors files directly with path-traversal protection and a 100 MiB header cap. An optional .oktin cache file can speed up restarts with integrity checking (--verify-cache).</p>
+            <p>No. Oktin memory-maps standard decoder-only SafeTensors files directly (Llama, Qwen2/2.5, Mistral, Gemma-style) with path-traversal protection and a 100 MiB header cap. Pre-quantized packed checkpoints (AWQ/GPTQ), PEFT adapters, vision/diffusion models, and custom auto_map Python code are outside scope. An optional .oktin cache file can speed up restarts with integrity checking (--verify-cache).</p>
           </details>
           <details>
             <summary>Are my prompts or replies saved anywhere?</summary>
-            <p>No. Oktin defaults to strict Zero Data Retention mode: no KV disk spill, no run logs, no cross-request prefix cache reuse, and volatile zeroing of host buffers. IPC uses a private 0600 Unix domain socket with no open TCP ports by default.</p>
+            <p>No. Oktin defaults to strict Zero Data Retention mode: no KV disk spill, no run logs, no cross-request prefix cache reuse, and volatile zeroing of host buffers. IPC uses a private $XDG_RUNTIME_DIR/oktin/oktin.sock (0700 dir / 0600 socket) with symlink/UID checks and no open TCP ports by default.</p>
           </details>
           <details>
             <summary>Which CPUs and GPUs are supported?</summary>
@@ -206,7 +206,7 @@
           </details>
           <details>
             <summary>Can I use Oktin in a commercial product?</summary>
-            <p>Yes. Oktin is dual-licensed under MIT OR Apache-2.0, so you can use, modify, embed, and distribute it in personal, academic, or commercial software without copyleft obligations.</p>
+            <p>Yes. Oktin is dual-licensed under Apache-2.0 OR MIT, so you can use, modify, embed, and distribute it in personal, academic, or commercial software without copyleft obligations.</p>
           </details>
           <details>
             <summary>Which programming languages can call Oktin?</summary>
@@ -217,8 +217,8 @@
             <p>Yes. The optional oktin-edge loopback gateway exposes POST /v1/chat/completions (OpenAI) and POST /v1/messages plus /v1/messages/count_tokens (Anthropic), with health and localhost-only metrics endpoints.</p>
           </details>
           <details>
-            <summary>Why are there no benchmark charts on this site?</summary>
-            <p>Inference performance depends on your CPU instruction set, GPU memory bandwidth, quantization format, thermals, and workload. Run oktin doctor --reprobe, oktin parity --all-backends, and oktin zdr --check --json on your own hardware instead.</p>
+            <summary>How do I verify performance on my own hardware?</summary>
+            <p>Inference performance depends on your CPU, GPU memory bandwidth, quantization format, thermals, and workload. We publish measured RTX 3050 Laptop GPU reference numbers on the Backends page, and you can run ./scripts/verify_hardware.sh or oktin doctor --reprobe --json, oktin parity --all-backends, and oktin zdr --check --json on your own machine.</p>
           </details>
           <details>
             <summary>How can I contribute hardware test results or ask questions?</summary>
@@ -270,7 +270,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Dual-licensed under MIT OR Apache-2.0.</span>
+        <span>Dual-licensed under Apache-2.0 OR MIT.</span>
         <span><a href="https://github.com/oktin-labs">github.com/oktin-labs</a></span>
       </div>
     </div>
