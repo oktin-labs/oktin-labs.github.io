@@ -132,7 +132,7 @@
           <div class="status-row">
             <strong>AMD ROCm / HIP</strong>
             <span class="status-pill"><span class="dot dot-info" aria-hidden="true"></span>Partial receipt</span>
-            <span class="status-note">Dual-GPU HIP detection verified on R9700 + RX 7800 XT (#49) and raw HIP kernels verified on RX 9070 XT <code>gfx1201</code> (#53). Full daemon ROCm dispatch is tracked in #54.</span>
+            <span class="status-note">Daemon <code>Q4_G64</code> ROCm dispatch (<code>rocm_loader.rs</code>), real AMD GPU banner detection, and 6-kernel live HIP <code>oktin parity --all-backends</code> are wired (#65). Dual-GPU HIP detection verified on R9700 + RX 7800 XT (#49) and raw HIP kernels on RX 9070 XT <code>gfx1201</code> (#53); live end-to-end daemon hardware verification pending in #54.</span>
           </div>
           <div class="status-row">
             <strong>Apple Metal</strong>

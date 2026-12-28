@@ -109,7 +109,23 @@
         <ol class="changelog">
           <li class="cl-item">
             <div class="cl-meta">
-              <span class="cl-ver">v0.1.4 <span class="cl-latest">Latest</span></span>
+              <span class="cl-ver">Unreleased <span class="cl-latest">Latest on main</span></span>
+              <time datetime="2026-12-28">Dec 28, 2026</time>
+            </div>
+            <div class="cl-body">
+              <h3>ROCm daemon dispatch &amp; live HIP parity (#65)</h3>
+              <p><strong>Added</strong></p>
+              <ul>
+                <li>Added <code>crates/oktin-daemon/src/rocm_loader.rs</code> (<code>#[cfg(feature = "rocm")]</code>) to pack SafeTensors weights into <code>Q4_G64</code> layout for <code>RocmTransformerModel</code> and wired <code>be.trim()</code> before <code>be.prefill(token_ids)</code> in <code>dispatch.rs</code>.</li>
+                <li>Added <code>detect_active_gpu_banner()</code> (CUDA then ROCm) in <code>main.rs</code>, removed the obsolete <code>rocm_dispatch_unwired</code> warning, and added an explicit <code>gpu_fallback_to_cpu</code> warning if <code>--device gpu</code> falls back with no GPU engine loaded.</li>
+                <li>Bound <code>oktin_hip_swiglu_silu_mul</code>, <code>oktin_hip_add_inplace_f32</code>, <code>oktin_hip_argmax_sample</code>, and <code>oktin_hip_rep_penalty</code> plus <code>run_live_hip_parity()</code> (6 live HIP kernels vs CPU, tolerance <code>1e-4</code>) in <code>oktin parity --all-backends</code>.</li>
+                <li><em>Honesty note:</em> live AMD <code>--features rocm</code> daemon verification is pending on Issue #54 (<code>@mhndayesh</code>, RX 9070 XT <code>gfx1201</code>).</li>
+              </ul>
+            </div>
+          </li>
+          <li class="cl-item">
+            <div class="cl-meta">
+              <span class="cl-ver">v0.1.4</span>
               <time datetime="2026-12-28">Dec 28, 2026</time>
             </div>
             <div class="cl-body">

@@ -38,7 +38,7 @@ Oktin separates implemented/compiled from hardware-validated:
 - SBC RAM budget (`oktin-hw`): `SharedDevice` OS reserve clamped to `[512, 2048] MiB` on `<= 8 GiB` systems (Raspberry Pi 4B/5, 2–8 GiB SBCs).
 - NVIDIA CUDA (Mini-LLM-BLAS Q4 DP4A/BF16 prefill, `cudaDeviceScheduleBlockingSync`, NVRTC probe): Implemented, tested, hardware-validated on RTX 3050 Laptop GPU (4 GiB).
 - Vulkan 1.3 (18/18 FP64-free SPIR-V shaders): Implemented, shader-validated with glslangValidator, live parity tested; awaiting community hardware receipts.
-- AMD ROCm / HIP: Implemented, compiled, Parity Oracle tested; awaiting physical AMD GPU runs.
+- AMD ROCm / HIP: Daemon `Q4_G64` dispatch (`rocm_loader.rs`), GPU banner detection, and 6-kernel live HIP `oktin parity --all-backends` wired (#65). Partial hardware receipts on R9700 + RX 7800 XT detection (#49) and raw HIP kernels on RX 9070 XT (#53); live end-to-end daemon hardware verification pending in #54.
 - Apple Metal: Implemented, CI-compiled on macOS Apple Silicon, Parity Oracle tested; awaiting physical Apple Silicon runs.
 
 ## Installation
