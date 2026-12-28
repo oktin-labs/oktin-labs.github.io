@@ -215,7 +215,7 @@ lib.oktin_engine_free(handle)</code></pre>
 
         <div class="doc-block" id="http-gateway">
           <h2>5. HTTP/SSE Gateway (<code>oktin-edge</code>)</h2>
-          <p>Optional 465 KiB loopback gateway for OpenAI and Anthropic clients with 16 MiB body cap (<code>413</code>), header limits (<code>431</code>), connection admission control (<code>--max-connections</code>, default <code>256</code>, HTTP <code>503</code>), cross-origin CSRF guard (<code>403</code>), <code>502</code>/SSE error propagation, and per-request sampling isolation.</p>
+          <p>Optional <code>491 KiB</code> (<code>503,112 B</code>) loopback gateway for OpenAI and Anthropic clients with mandatory API key on non-loopback binds, <code>ZeroizeBuf</code> request wiping, 16 MiB body cap (<code>413</code>), header limits (<code>431</code>), connection admission control (<code>--max-connections</code>, default <code>256</code>, HTTP <code>503</code>), cross-origin CSRF guard (<code>403</code>), <code>502</code>/SSE error propagation, and per-request sampling isolation.</p>
           <div class="term-window">
             <div class="term-header"><span>bash</span><span>oktin-edge</span></div>
             <div class="code-panel">
@@ -226,9 +226,11 @@ oktin serve --model &lt;model_path&gt; --device auto --quant q4
 oktin-edge --bind 127.0.0.1:8080 --no-auth-loopback
 
 # Routes:
-#   POST /v1/chat/completions
-#   POST /v1/messages
-#   POST /v1/messages/count_tokens
+#   POST /v1/chat/completions  ·  POST /v1/completions  ·  POST /v1/responses
+#   POST /v1/messages          ·  POST /v1/messages/count_tokens
+#   GET  /v1/models/{id}       ·  POST /tokenize        ·  POST /detokenize
+#   POST /v1/embeddings        ·  POST /v1/rerank       ·  POST /v1/classify
+#   POST /v1/audio/transcriptions
 #   POST /v1/mode   ·   POST /v1/trim
 #   GET  /health    ·   GET  /metrics (localhost-only)</code></pre>
               <button class="copy-btn" type="button">Copy</button>

@@ -110,19 +110,29 @@
           <li class="cl-item">
             <div class="cl-meta">
               <span class="cl-ver">v0.1.4 <span class="cl-latest">Latest</span></span>
-              <span class="cl-date">2026-12-28</span>
+              <time datetime="2026-12-28">Dec 28, 2026</time>
             </div>
-            <ul class="cl-list">
-              <li>CUDA <code>embed</code>/<code>rerank</code>/<code>classify</code> + bidirectional encoders (BERT/RoBERTa/XLM-R/BGE-M3).</li>
-              <li>Gated DeltaNet (<code>Qwen3.5</code>) linear attention with <code>O(1)</code> state and live RTX 3050 CUDA kernel parity.</li>
-              <li>Fast-TurboQuant FWHT <code>i8</code> KV, <code>MoeExpertCache</code>, <code>--memory-guard</code>, and <code>Affine4</code>/<code>Affine8</code> in <code>oktin-kv</code>.</li>
-              <li>Pure-Rust <code>BitNet b1.58</code>, RFC 1951 DEFLATE PNG decoder, Whisper layers, and <code>oktin-edge</code> parity (<code>/v1/completions</code>, <code>/v1/responses</code>, <code>/tokenize</code>, <code>/detokenize</code>, <code>/v1/audio/transcriptions</code>).</li>
-              <li>Windows HIP/ROCm RDNA 1–4 build support, non-loopback API key guard, Podman <code>Containerfile</code>, and <code>1.192 MiB</code> CPU / <code>1.603 MiB</code> CUDA+NVRTC release binaries.</li>
-            </ul>
-          </article>
-
-          <article class="cl-item">
-            <div class="cl-head">
+            <div class="cl-body">
+              <h3>Multimodal, Gated DeltaNet, TurboQuant, edge parity &amp; Apache-2.0</h3>
+              <p><strong>Added</strong></p>
+              <ul>
+                <li>CUDA <code>embed</code>/<code>rerank</code>/<code>classify</code> + bidirectional encoders (BERT/RoBERTa/XLM-R/BGE-M3).</li>
+                <li>Gated DeltaNet (<code>Qwen3.5</code>) linear attention with <code>O(1)</code> state and live RTX 3050 CUDA kernel parity (<code>&lt;= 5.96e-8</code>).</li>
+                <li>Fast-TurboQuant FWHT <code>i8</code> KV, <code>MoeExpertCache</code>, <code>--memory-guard</code>, and <code>Affine4</code>/<code>Affine8</code> in <code>oktin-kv</code>.</li>
+                <li>Pure-Rust <code>BitNet b1.58</code>, RFC 1951 DEFLATE PNG decoder, Whisper layers, and <code>oktin-edge</code> parity (<code>/v1/completions</code>, <code>/v1/responses</code>, <code>GET /v1/models/{id}</code>, <code>/tokenize</code>, <code>/detokenize</code>, <code>/v1/audio/transcriptions</code>).</li>
+                <li><code>ModelProfileRegistry</code> (<code>Method::ProfileSet</code>/<code>ProfileList</code> + <code>profiles.conf</code>), <code>oktin bench --prefix-hit</code>, Podman <code>Containerfile</code>, and Windows HIP/ROCm RDNA 1–4 build support.</li>
+                <li>Verified live RTX 3050 Laptop benchmark: <code>qwen3-1.7b</code> CUDA Q4 <strong>142.97 tok/s</strong> median (<code>39.6 ms</code> avg TTFT); release binaries <strong>1.192 MiB</strong> CPU / <strong>1.603 MiB</strong> CUDA+NVRTC / <strong>0.480 MiB</strong> <code>oktin-edge</code>.</li>
+              </ul>
+              <p><strong>Fixed</strong></p>
+              <ul>
+                <li>Fixed <code>RocmPreflight::parse_rocminfo</code> ISA overwrite (#56), added explicit <code>rocm_dispatch_unwired</code> warning and honest <code>parity</code> label, and HIP-visible device detection in <code>doctor --json</code> (#49).</li>
+                <li>Standardized on single canonical <strong>Apache License 2.0</strong> (<code>LICENSE</code> + <code>NOTICE</code>, #52/#55) for reliable OSS radar and GitHub detection.</li>
+                <li>Hardened <code>oktin-edge</code> with mandatory non-loopback API key guard, <code>ZeroizeBuf</code> request wiping, and <code>NaN</code>-safe sampling config parsing.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="cl-item">
+            <div class="cl-meta">
               <span class="cl-ver">v0.1.3</span>
               <time datetime="2026-12-26">Dec 26, 2026</time>
             </div>

@@ -131,8 +131,8 @@
           </div>
           <div class="status-row">
             <strong>AMD ROCm / HIP</strong>
-            <span class="status-pill"><span class="dot dot-warn" aria-hidden="true"></span>Awaiting hardware</span>
-            <span class="status-note">Implemented, compiled, and Parity Oracle tested.</span>
+            <span class="status-pill"><span class="dot dot-info" aria-hidden="true"></span>Partial receipt</span>
+            <span class="status-note">Dual-GPU HIP detection verified on R9700 + RX 7800 XT (#49) and raw HIP kernels verified on RX 9070 XT <code>gfx1201</code> (#53). Full daemon ROCm dispatch is tracked in #54.</span>
           </div>
           <div class="status-row">
             <strong>Apple Metal</strong>
@@ -147,12 +147,13 @@
           <a href="https://github.com/oktin-labs/oktin/issues/new?template=hardware_report.yml">Hardware Report</a>.
         </p>
 
-        <div class="arch-card" style="margin-bottom: 1.5rem;">
-          <h3>Measured Reference Benchmarks (RTX 3050 Laptop GPU, 4 GiB, Q4, 3-run median)</h3>
-          <p style="color: var(--text-muted); margin: 0 0 0.75rem; font-size: 0.94rem;">All numbers below are from real hardware on Oktin <code>v0.1.3</code> with <code>cudaDeviceScheduleBlockingSync</code> and Elastic Governor (laptop CPU temperatures lowered <strong>13–27 °C</strong> vs spin-wait):</p>
+        <div class="arch-card" style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
+          <h3>Measured Reference Benchmarks (RTX 3050 Laptop GPU, 4 GiB, Q4)</h3>
+          <p style="color: var(--text-muted); margin: 0 0 0.75rem; font-size: 0.94rem;">All numbers below are from real hardware on Oktin <code>v0.1.4</code> / <code>v0.1.3</code> with <code>cudaDeviceScheduleBlockingSync</code> and Elastic Governor (laptop CPU temperatures lowered <strong>13–27 °C</strong> vs spin-wait):</p>
           <ul>
-            <li><strong><code>qwen2.5-coder-1.5b</code>:</strong> short <code>p50 TTFT 35.53 ms</code>, <strong>167.28 tok/s</strong> (CPU <code>67.0 °C</code>) · long (~256 tok) <code>p50 TTFT 204.67 ms</code> (<strong>2.94× faster</strong>), <strong>129.36 tok/s</strong> (CPU <code>75.0 °C</code>).</li>
-            <li><strong><code>qwen2.5-3b-instruct</code>:</strong> short <code>p50 TTFT 70.56 ms</code>, <strong>90.86 tok/s</strong> (CPU <code>73.0 °C</code>) · long (~256 tok) <code>p50 TTFT 459.33 ms</code> (<strong>2.76× faster</strong>), <strong>72.63 tok/s</strong> (CPU <code>82.0 °C</code>).</li>
+            <li><strong><code>qwen3-1.7b</code> (<code>v0.1.4</code>, 2 runs):</strong> <code>avg TTFT 39.6 ms</code> (<code>p50 43.1 ms</code>), <strong>142.97 tok/s</strong> median (<code>142.38 avg</code>), <code>466 MiB</code> peak RSS, <code>1,145 MiB</code> VRAM, GPU <code>77.0 °C</code>.</li>
+            <li><strong><code>qwen2.5-coder-1.5b</code> (<code>v0.1.3</code>, 3 runs):</strong> short <code>p50 TTFT 35.53 ms</code>, <strong>167.28 tok/s</strong> (CPU <code>67.0 °C</code>) · long (~256 tok) <code>p50 TTFT 204.67 ms</code> (<strong>2.94× faster</strong>), <strong>129.36 tok/s</strong> (CPU <code>75.0 °C</code>).</li>
+            <li><strong><code>qwen2.5-3b-instruct</code> (<code>v0.1.3</code>, 3 runs):</strong> short <code>p50 TTFT 70.56 ms</code>, <strong>90.86 tok/s</strong> (CPU <code>73.0 °C</code>) · long (~256 tok) <code>p50 TTFT 459.33 ms</code> (<strong>2.76× faster</strong>), <strong>72.63 tok/s</strong> (CPU <code>82.0 °C</code>).</li>
           </ul>
         </div>
 
