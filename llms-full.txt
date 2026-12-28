@@ -3,7 +3,7 @@
 Canonical site: https://oktin-labs.github.io/
 Source repository: https://github.com/oktin-labs/oktin
 Organization: Oktin Labs (https://github.com/oktin-labs)
-License: Dual-licensed under Apache-2.0 OR MIT (personal, academic, and commercial use permitted)
+License: Licensed under Apache-2.0 (personal, academic, and commercial use permitted)
 Current release: v0.1.4 (2026-12-28)
 
 ## What Oktin Is
