@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Changelog — Oktin</title>
-  <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4." />
+  <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.1." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
   <meta name="theme-color" content="#ffffff" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oktin Labs" />
   <meta property="og:title" content="Changelog — Oktin" />
-  <meta property="og:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4." />
+  <meta property="og:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.1." />
   <meta property="og:url" content="https://oktin-labs.github.io/changelog/" />
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -25,7 +25,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Changelog — Oktin" />
-  <meta name="twitter:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4." />
+  <meta name="twitter:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.1." />
   <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -36,7 +36,7 @@
     {
       "@type": "CollectionPage",
       "name": "Oktin Changelog",
-      "description": "Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.",
+      "description": "Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.1.",
       "url": "https://oktin-labs.github.io/changelog/",
       "isPartOf": {
         "@id": "https://oktin-labs.github.io/#website"
@@ -109,17 +109,24 @@
         <ol class="changelog">
           <li class="cl-item">
             <div class="cl-meta">
-              <span class="cl-ver">Unreleased <span class="cl-latest">Latest on main</span></span>
-              <time datetime="2026-12-28">Dec 28, 2026</time>
+              <span class="cl-ver">v0.1.4.1 <span class="cl-latest">Latest</span></span>
+              <time datetime="2026-12-29">Dec 29, 2026</time>
             </div>
             <div class="cl-body">
-              <h3>ROCm daemon dispatch &amp; live HIP parity (#65)</h3>
+              <h3>ROCm daemon dispatch, edge security fixes &amp; CI hardening</h3>
               <p><strong>Added</strong></p>
               <ul>
-                <li>Added <code>crates/oktin-daemon/src/rocm_loader.rs</code> (<code>#[cfg(feature = "rocm")]</code>) to pack SafeTensors weights into <code>Q4_G64</code> layout for <code>RocmTransformerModel</code> and wired <code>be.trim()</code> before <code>be.prefill(token_ids)</code> in <code>dispatch.rs</code>.</li>
+                <li>Added <code>crates/oktin-daemon/src/rocm_loader.rs</code> (<code>#[cfg(feature = "rocm")]</code>) to pack SafeTensors weights into <code>Q4_G64</code> layout for <code>RocmTransformerModel</code> and wired <code>be.trim()</code> before <code>be.prefill(token_ids)</code> in <code>dispatch.rs</code> (#65).</li>
                 <li>Added <code>detect_active_gpu_banner()</code> (CUDA then ROCm) in <code>main.rs</code>, removed the obsolete <code>rocm_dispatch_unwired</code> warning, and added an explicit <code>gpu_fallback_to_cpu</code> warning if <code>--device gpu</code> falls back with no GPU engine loaded.</li>
                 <li>Bound <code>oktin_hip_swiglu_silu_mul</code>, <code>oktin_hip_add_inplace_f32</code>, <code>oktin_hip_argmax_sample</code>, and <code>oktin_hip_rep_penalty</code> plus <code>run_live_hip_parity()</code> (6 live HIP kernels vs CPU, tolerance <code>1e-4</code>) in <code>oktin parity --all-backends</code>.</li>
                 <li><em>Honesty note:</em> live AMD <code>--features rocm</code> daemon verification is pending on Issue #54 (<code>@mhndayesh</code>, RX 9070 XT <code>gfx1201</code>).</li>
+              </ul>
+              <p><strong>Fixed</strong></p>
+              <ul>
+                <li><code>oktin-edge</code> (#72, thanks <code>@brianluby</code>): fixed nested <code>"usage"</code> parsing across all six <code>done</code> sites, top-level <code>"stream"</code> boolean parsing, and <code>502</code> / SSE <code>api_error</code> handling on truncated/errored IPC streams.</li>
+                <li><code>oktin-edge</code> (#73, #78, thanks <code>@brianluby</code>): added <code>is_loopback_host()</code> DNS-rebind guard in no-auth mode (with strict digit-only port validation for <code>[::1]:port</code>) and capped <code>/v1/embeddings</code> arrays at <code>2048</code> items.</li>
+                <li><code>oktin-hw</code> (#74, thanks <code>@brianluby</code>): used <code>saturating_mul</code> for the <code>u64::MAX</code> unknown-RAM sentinel in <code>governor.rs</code> and <code>lib.rs</code>.</li>
+                <li>Release CI &amp; docs (#67, #68, #70, #78): <code>timeout-minutes: 15</code> + non-blocking <code>macos-latest</code>, aligned <code>actions/labeler@v7</code>, <code>dtolnay/rust-toolchain@1.120</code>, matched <code>upload-artifact@v7</code> + <code>download-artifact@v7</code>, and <code>contrib.rocks</code> ~72h CDN cache note.</li>
               </ul>
             </div>
           </li>
