@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Oktin — Headless LLM inference engine in Rust</title>
-  <meta name="description" content="Oktin is a small, fast, private LLM inference engine (Rust runtime + native GPU kernels). 1.31 MiB CPU binary (1.80 MiB CUDA, loads host driver), direct SafeTensors loading, strict ZDR default, and Apache-2.0 license." />
+  <title>Oktin — Tiny Pure-Rust Local LLM Engine</title>
+  <meta name="description" content="Run AI models locally with a 1.31 MiB CPU binary (1.80 MiB CUDA+NVRTC). Direct SafeTensors, no Python, no Docker, private by default, Apache-2.0." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
   <meta name="theme-color" content="#0b0d10" />
@@ -15,17 +15,17 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oktin Labs" />
-  <meta property="og:title" content="Oktin — Headless LLM inference engine in Rust" />
-  <meta property="og:description" content="Oktin is a small, fast, private LLM inference engine (Rust runtime + native GPU kernels). 1.31 MiB CPU binary (1.80 MiB CUDA, loads host driver), direct SafeTensors loading, strict ZDR default, and Apache-2.0 license." />
+  <meta property="og:title" content="Oktin — Tiny Pure-Rust Local LLM Engine" />
+  <meta property="og:description" content="Run AI models locally with a 1.31 MiB CPU binary (1.80 MiB CUDA+NVRTC). Direct SafeTensors, no Python, no Docker, private by default, Apache-2.0." />
   <meta property="og:url" content="https://oktin-labs.github.io/" />
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Oktin — Headless LLM inference engine in Rust" />
+  <meta property="og:image:alt" content="Oktin — Tiny pure-Rust local LLM engine" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Oktin — Headless LLM inference engine in Rust" />
-  <meta name="twitter:description" content="Oktin is a small, fast, private LLM inference engine (Rust runtime + native GPU kernels). 1.31 MiB CPU binary (1.80 MiB CUDA, loads host driver), direct SafeTensors loading, strict ZDR default, and Apache-2.0 license." />
+  <meta name="twitter:title" content="Oktin — Tiny Pure-Rust Local LLM Engine" />
+  <meta name="twitter:description" content="Run AI models locally with a 1.31 MiB CPU binary (1.80 MiB CUDA+NVRTC). Direct SafeTensors, no Python, no Docker, private by default, Apache-2.0." />
   <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -61,9 +61,9 @@
       "name": "Oktin",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux, Windows, macOS",
-      "softwareVersion": "0.1.3",
+      "softwareVersion": "0.1.4.3",
       "programmingLanguage": "Rust",
-      "license": "https://opensource.org/licenses/MIT",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "isAccessibleForFree": true,
       "offers": {
         "@type": "Offer",
@@ -75,7 +75,7 @@
       "author": {
         "@id": "https://oktin-labs.github.io/#organization"
       },
-      "description": "Pure, headless LLM inference engine written in Rust with direct SafeTensors loading, Zero Data Retention defaults, Rust SDK, 8-symbol C-ABI, and optional OpenAI/Anthropic HTTP/SSE gateway."
+      "description": "Headless LLM inference engine in Rust with native GPU kernels, direct SafeTensors loading, strict Zero Data Retention defaults, Rust SDK, 8-symbol C-ABI, and optional OpenAI/Anthropic gateway."
     }
   ]
 }
@@ -83,6 +83,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="/" aria-label="Oktin home">
@@ -95,6 +96,7 @@
         <li><a href="/docs/">Docs</a></li>
         <li><a href="/backends/">Backends</a></li>
         <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/faq/">FAQ</a></li>
       </ul>
       <div class="nav-right">
         <a class="stars-pill" href="https://github.com/oktin-labs/oktin" aria-label="Star Oktin on GitHub">
@@ -113,125 +115,149 @@
       </div>
     </div>
   </header>
+
   <main id="main">
-    <section class="hero" id="top">
-      <div class="container">
-        <a class="release-pill" href="/changelog/">
-          <span class="release-tag">v0.1.4.3</span>
-          <span>ROCm daemon dispatch, edge security fixes &amp; CI hardening</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
+    <section class="lp-hero" id="top">
+      <div class="container lp-hero-grid">
+        <div class="lp-hero-copy">
+          <a class="release-pill lp-pill" href="/changelog/">
+            <span class="release-tag">v0.1.4.3</span>
+            <span>Sub-2 MiB CUDA binary, BF16 Split-K &amp; Qwen3.5 loader</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
 
-        <div class="hero-logo-wrap">
-          <span class="logo-tile logo-tile-lg">
-            <img src="/assets/logo.png" width="182" height="240" alt="Oktin logo" />
-          </span>
+          <h1>Local AI inference.<br />Under 2&nbsp;MiB.</h1>
+          <p class="lp-lead">
+            A pure-Rust engine with native GPU kernels that runs Hugging&nbsp;Face <code>SafeTensors</code> directly. No Python. No Docker. No GGUF conversion. Private by default.
+          </p>
+
+          <div class="install-box lp-install" data-tabs id="install">
+            <div class="install-tabs" role="tablist" aria-label="Install method">
+              <button role="tab" id="tab-unix" aria-selected="true" aria-controls="panel-unix">macOS / Linux</button>
+              <button role="tab" id="tab-win" aria-selected="false" aria-controls="panel-win" tabindex="-1">Windows</button>
+              <button role="tab" id="tab-src" aria-selected="false" aria-controls="panel-src" tabindex="-1">Source</button>
+            </div>
+            <div class="code-panel" role="tabpanel" id="panel-unix" aria-labelledby="tab-unix">
+              <pre><code>curl -fsSL https://raw.githubusercontent.com/oktin-labs/oktin/main/install.sh | bash</code></pre>
+              <button class="copy-btn" type="button" aria-label="Copy install command">Copy</button>
+            </div>
+            <div class="code-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
+              <pre><code>irm https://raw.githubusercontent.com/oktin-labs/oktin/main/install.ps1 | iex</code></pre>
+              <button class="copy-btn" type="button" aria-label="Copy Windows install command">Copy</button>
+            </div>
+            <div class="code-panel" role="tabpanel" id="panel-src" aria-labelledby="tab-src" hidden>
+              <pre><code>git clone https://github.com/oktin-labs/oktin.git && cd oktin && ./install.sh</code></pre>
+              <button class="copy-btn" type="button" aria-label="Copy build command">Copy</button>
+            </div>
+          </div>
+
+          <div class="lp-cta">
+            <a class="btn btn-primary" href="/docs/">Get Started</a>
+            <a class="btn" href="https://github.com/oktin-labs/oktin">GitHub</a>
+            <a class="btn" href="https://github.com/sponsors/alifakbxr">Sponsor</a>
+          </div>
         </div>
 
-        <h1>Run local LLMs in Rust.</h1>
-        <p class="hero-subtitle">
-          A 1.31 MiB headless inference engine (Rust runtime + native GPU kernels). Standard decoder-only <code>SafeTensors</code> loading, private by default, and free under Apache-2.0.
-        </p>
+        <aside class="term-window lp-receipt" aria-label="Sample Oktin benchmark output">
+          <div class="term-header">
+            <span>oktin bench</span>
+            <span>Tesla T4 · Qwen3-4B Q4</span>
+          </div>
+          <pre class="lp-term-body"><code><span class="t-dim">$</span> oktin run Qwen/Qwen3-4B "Explain ownership."
+<span class="t-ok">ready</span>  load 576 ms · ttft 39.3 ms · 425 MiB RSS
 
-        <div class="install-box" data-tabs id="install">
-          <div class="install-tabs" role="tablist" aria-label="Install method">
-            <button role="tab" id="tab-unix" aria-selected="true" aria-controls="panel-unix">Linux / macOS</button>
-            <button role="tab" id="tab-win" aria-selected="false" aria-controls="panel-win" tabindex="-1">Windows PowerShell</button>
-            <button role="tab" id="tab-src" aria-selected="false" aria-controls="panel-src" tabindex="-1">Source</button>
-          </div>
-          <div class="code-panel" role="tabpanel" id="panel-unix" aria-labelledby="tab-unix">
-            <pre><code>curl -fsSL https://raw.githubusercontent.com/oktin-labs/oktin/main/install.sh | bash  # latest (v0.1.4.3)</code></pre>
-            <button class="copy-btn" type="button" aria-label="Copy install command">Copy</button>
-          </div>
-          <div class="code-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
-            <pre><code>irm https://raw.githubusercontent.com/oktin-labs/oktin/main/install.ps1 | iex  # latest (v0.1.4.3)</code></pre>
-            <button class="copy-btn" type="button" aria-label="Copy Windows install command">Copy</button>
-          </div>
-          <div class="code-panel" role="tabpanel" id="panel-src" aria-labelledby="tab-src" hidden>
-            <pre><code>git clone https://github.com/oktin-labs/oktin.git && cd oktin && ./install.sh</code></pre>
-            <button class="copy-btn" type="button" aria-label="Copy build command">Copy</button>
-          </div>
-        </div>
-
-        <div class="hero-links">
-          <a class="btn btn-primary" href="/docs/">Read the Docs</a>
-          <a class="btn" href="https://github.com/oktin-labs/oktin">View on GitHub</a>
-          <a class="btn" href="https://github.com/oktin-labs/oktin/discussions">Discussions</a>
-        </div>
-
-        <div class="hero-meta">
-          <span>1.31 MiB CPU · 1.80 MiB CUDA</span>
-          <span>30 crates · 0 audit vulns</span>
-          <span>ZDR strict default</span>
-          <span>Apache-2.0</span>
-        </div>
+<span class="t-dim">=== Oktin Bench Receipt ===</span>
+Decode TPS   <span class="t-hi">90.71 tok/s</span>  (llama.cpp: 68.64)
+Peak RSS     <span class="t-hi">425 MiB</span>      (llama.cpp: 2,708)
+Peak VRAM    2,701 MiB
+Binary       1.80 MiB     (0 Python / 0 cuBLAS)
+Privacy      ZdrMode::Strict (RAM-only)</code></pre>
+        </aside>
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head center">
-          <h2>Built to stay small, clear, and easy to embed.</h2>
-          <p>Everything you need to run and wrap language models, without Python, Docker, or a chat UI.</p>
+    <section class="lp-stats" aria-label="Key metrics">
+      <div class="container lp-stats-grid">
+        <div class="lp-stat">
+          <strong>1.31 MiB</strong>
+          <span>CPU-only binary (<code>1.80 MiB</code> CUDA+NVRTC)</span>
         </div>
-
-        <div class="features">
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
-            <h3>Tiny single binary</h3>
-            <p>1.31 MiB CPU-only or 1.80 MiB with CUDA/NVRTC (dynamically loads host NVIDIA driver). Only 30 crates with zero <code>cargo-audit</code> vulnerabilities.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-            <h3>Direct SafeTensors</h3>
-            <p>Memory-maps standard decoder-only Hugging Face <code>SafeTensors</code> directly (no GGUF conversion, zero pickle execution). Excludes <code>AWQ</code>/<code>GPTQ</code>, <code>PEFT</code>, and custom <code>auto_map</code>.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-            <h3>Private by default</h3>
-            <p>Zero Data Retention strict mode blocks disk KV spill and prompt logs, with a private <code>0700</code> / <code>0600</code> XDG Unix socket.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/></svg></div>
-            <h3>Cross-hardware parity</h3>
-            <p>One 18-op compute contract targeting CPU SIMD, NVIDIA CUDA, Vulkan 1.3, AMD ROCm/HIP, and Apple Metal.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
-            <h3>Adaptive memory</h3>
-            <p>Supports 2-bit to 8-bit weights and compressed KV caching (<code>k8v4</code>, <code>q8</code>, <code>turbo</code>).</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></div>
-            <h3>Permissive license</h3>
-            <p>Licensed under <code>Apache-2.0</code>. Build open-source or commercial software freely.</p>
-          </article>
+        <div class="lp-stat">
+          <strong>387.8 tok/s</strong>
+          <span>Peak Qwen3-1.7B Q4 decode on A100-40GB</span>
+        </div>
+        <div class="lp-stat">
+          <strong>6.4&times; less RAM</strong>
+          <span>425 MiB vs 2,708 MiB host RSS on T4 Q4</span>
+        </div>
+        <div class="lp-stat">
+          <strong>0 vulns</strong>
+          <span>30 crates · Apache-2.0 · ZDR strict default</span>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="container split">
-        <div>
-          <h2>Test it on your own machine.</h2>
-          <p style="color: var(--text-muted); margin-top: 0;">We publish measured numbers for the hardware we physically test and encourage everyone to verify locally with <code>scripts/verify_hardware.sh</code>.</p>
-          <ol class="steps">
-            <li><span class="step-badge">1</span><div><h3>Check hardware &amp; parity</h3><p>Inspect SIMD flags, memory bandwidth, 18-op parity, and privacy defaults.</p></div></li>
-            <li><span class="step-badge">2</span><div><h3>Pull a SafeTensors model</h3><p>Load directly from Hugging Face with no conversion step.</p></div></li>
-            <li><span class="step-badge">3</span><div><h3>Run or pipe stdin</h3><p>Generate text directly or pass <code>--json</code> for scripts.</p></div></li>
-          </ol>
+      <div class="container">
+        <div class="section-head">
+          <h2>Real hardware. Measured numbers.</h2>
+          <p>Every figure below is from physical hardware receipts or reproducible benchmark runs — never synthetic estimates.</p>
         </div>
-        <div class="term-window">
-          <div class="term-header"><span>terminal</span><span>self-verification</span></div>
-          <div class="code-panel">
-            <pre><code>oktin doctor --reprobe --json
-oktin parity --all-backends
-oktin zdr --check --json
 
-oktin pull &lt;org/model&gt;
-oktin run &lt;org/model&gt; "Explain Rust ownership."
-echo "Summarize this." | oktin</code></pre>
-            <button class="copy-btn" type="button" aria-label="Copy quick start commands">Copy</button>
+        <div class="lp-bench-grid">
+          <div class="lp-bench-card">
+            <div class="lp-bench-top">
+              <strong>A100-SXM4-40GB</strong>
+              <span><code>qwen3-1.7b</code> Q4</span>
+            </div>
+            <div class="lp-bench-val">387.84 <small>tok/s</small></div>
+            <div class="lp-bar"><span style="width: 100%"></span></div>
+            <p>TTFT 26.18 ms · 3,171 MiB VRAM · <code>qwen3-14b</code> hits 103.42 tok/s</p>
+          </div>
+          <div class="lp-bench-card">
+            <div class="lp-bench-top">
+              <strong>RTX 2080 Ti</strong>
+              <span><code>qwen2.5-3b</code> Q4</span>
+            </div>
+            <div class="lp-bench-val">200.16 <small>tok/s</small></div>
+            <div class="lp-bar"><span style="width: 52%"></span></div>
+            <p>TTFT 26.54 ms · Windows 11 · CUDA <code>sm_75</code></p>
+          </div>
+          <div class="lp-bench-card">
+            <div class="lp-bench-top">
+              <strong>RTX 3050 Laptop</strong>
+              <span><code>qwen3-1.7b</code> Q4</span>
+            </div>
+            <div class="lp-bench-val">159.93 <small>tok/s</small></div>
+            <div class="lp-bar"><span style="width: 41%"></span></div>
+            <p>Load 381 ms · TTFT 53.28 ms · 497 MiB RSS / 1,117 MiB VRAM</p>
+          </div>
+          <div class="lp-bench-card">
+            <div class="lp-bench-top">
+              <strong>RX 9070 XT</strong>
+              <span><code>qwen2.5-0.5b</code> Q4</span>
+            </div>
+            <div class="lp-bench-val">117.22 <small>tok/s</small></div>
+            <div class="lp-bar"><span style="width: 30%"></span></div>
+            <p>AMD ROCm / HIP <code>gfx1201</code> · 8/8 live HIP parity</p>
+          </div>
+          <div class="lp-bench-card">
+            <div class="lp-bench-top">
+              <strong>Tesla T4 (Colab)</strong>
+              <span><code>qwen3-4b</code> Q4</span>
+            </div>
+            <div class="lp-bench-val">90.71 <small>tok/s</small></div>
+            <div class="lp-bar"><span style="width: 24%"></span></div>
+            <p>TTFT 39.3 ms · 425 MiB RSS (+32% vs llama.cpp short decode)</p>
+          </div>
+          <div class="lp-bench-card">
+            <div class="lp-bench-top">
+              <strong>Radxa Dragon Q8B</strong>
+              <span><code>qwen2.5-1.5b</code> Q4</span>
+            </div>
+            <div class="lp-bench-val">24.39 <small>tok/s</small></div>
+            <div class="lp-bar"><span style="width: 10%"></span></div>
+            <p>ARM64 CPU-only · 894 MiB RSS · no GPU required</p>
           </div>
         </div>
       </div>
@@ -240,30 +266,63 @@ echo "Summarize this." | oktin</code></pre>
     <section class="section section-alt">
       <div class="container">
         <div class="section-head">
+          <h2>Why teams pick Oktin</h2>
+          <p>Designed to disappear inside your product or run quietly on your laptop.</p>
+        </div>
+
+        <div class="lp-bento">
+          <article class="lp-bento-card lp-bento-wide">
+            <span class="lp-kicker">Direct SafeTensors</span>
+            <h3>Skip model conversion completely.</h3>
+            <p>Memory-map standard Hugging&nbsp;Face checkpoints straight from disk with zero GGUF conversion and zero pickle execution. Run <code>oktin run Qwen/Qwen3-1.7B "..."</code> and go.</p>
+          </article>
+          <article class="lp-bento-card">
+            <span class="lp-kicker">Zero Data Retention</span>
+            <h3>Private before you change a flag.</h3>
+            <p><code>strict</code> mode keeps everything in RAM, disables logs and disk spill, and isolates IPC behind a <code>0600</code> socket.</p>
+          </article>
+          <article class="lp-bento-card">
+            <span class="lp-kicker">Tiny footprint</span>
+            <h3>Fits anywhere.</h3>
+            <p>30 crates total. Ships as one standalone binary for Linux, macOS, Windows, and ARM64 SBCs — plus an optional <code>0.48 MiB</code> OpenAI/Anthropic gateway.</p>
+          </article>
+          <article class="lp-bento-card lp-bento-wide">
+            <span class="lp-kicker">Embeddable</span>
+            <h3>CLI, Rust SDK, C-ABI, or HTTP — your choice.</h3>
+            <p>Script it with <code>--json</code>, embed in-process with <code>oktin-engine</code>, call the 8-function C-ABI from Python/Go/Node/Swift, or attach existing chat apps through <code>oktin-edge</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
           <h2>Explore</h2>
-          <p>Focused guides for embedding, hardware status, releases, and common questions.</p>
+          <p>Everything is documented in plain language, from first install to production embedding.</p>
         </div>
         <div class="explore-grid">
           <a class="explore-card" href="/docs/">
-            <strong>Documentation &amp; Embed &rarr;</strong>
-            <span>CLI, Rust SDK, 8-symbol C-ABI, OpenAI/Anthropic HTTP API, 4-tier DAG, and ZDR policy.</span>
+            <strong>Documentation &rarr;</strong>
+            <span>3-step quick start, everyday commands, chat app setup, and developer SDKs.</span>
           </a>
           <a class="explore-card" href="/backends/">
             <strong>Hardware &amp; Backends &rarr;</strong>
-            <span>Honest validation status for CPU, CUDA, Vulkan 1.3, ROCm/HIP, and Apple Metal.</span>
+            <span>Validation status for CPU SIMD, CUDA, ROCm/HIP, Vulkan, and Metal.</span>
           </a>
           <a class="explore-card" href="/changelog/">
             <strong>Changelog &rarr;</strong>
-            <span>Release notes and architectural milestones from v0.1.0 to v0.1.4.3.</span>
+            <span>Release history from v0.1.0 through v0.1.4.3.</span>
           </a>
           <a class="explore-card" href="/faq/">
             <strong>FAQ &rarr;</strong>
-            <span>Direct answers about setup, privacy, commercial licensing, and supported languages.</span>
+            <span>Short answers on setup, privacy, licensing, and supported hardware.</span>
           </a>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
