@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Documentation — Oktin</title>
-  <meta name="description" content="Install Oktin and embed LLM inference (Rust runtime + native GPU kernels) via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
+  <meta name="description" content="Simple step-by-step guide to install Oktin, run AI models locally on your computer, connect chat apps, and keep your data private." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
   <meta name="theme-color" content="#ffffff" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oktin Labs" />
   <meta property="og:title" content="Documentation — Oktin" />
-  <meta property="og:description" content="Install Oktin and embed LLM inference (Rust runtime + native GPU kernels) via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
+  <meta property="og:description" content="Simple step-by-step guide to install Oktin, run AI models locally on your computer, connect chat apps, and keep your data private." />
   <meta property="og:url" content="https://oktin-labs.github.io/docs/" />
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -25,18 +25,174 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Documentation — Oktin" />
-  <meta name="twitter:description" content="Install Oktin and embed LLM inference (Rust runtime + native GPU kernels) via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic HTTP/SSE gateway (oktin-edge)." />
+  <meta name="twitter:description" content="Simple step-by-step guide to install Oktin, run AI models locally on your computer, connect chat apps, and keep your data private." />
   <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
 
   <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .doc-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 2rem;
+    }
+    .doc-jump a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .doc-jump a:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .doc-note {
+      margin: 0.9rem 0 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--info);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .doc-note strong {
+      color: var(--text);
+    }
+    .doc-note-ok {
+      border-left-color: var(--ok);
+    }
+    .doc-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .doc-step-card {
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .doc-step-num {
+      display: inline-block;
+      margin-bottom: 0.45rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .doc-step-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+    }
+    .doc-step-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .doc-table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .doc-table th,
+    .doc-table td {
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .doc-table tr:last-child td {
+      border-bottom: none;
+    }
+    .doc-table th {
+      background: var(--bg-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .doc-table td code {
+      white-space: nowrap;
+    }
+    details.doc-details {
+      margin-top: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    details.doc-details summary {
+      cursor: pointer;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+    }
+    details.doc-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.doc-details summary::before {
+      content: "+ ";
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+    details.doc-details[open] summary::before {
+      content: "− ";
+    }
+    details.doc-details .details-body {
+      padding: 0 1rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .doc-faq {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .doc-faq-item {
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .doc-faq-item h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.98rem;
+    }
+    .doc-faq-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+  </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Oktin Documentation \u2014 Install, CLI, Rust SDK, C-ABI, and HTTP API",
-      "description": "Complete guide to installing, running, and embedding Oktin via CLI, Rust SDK (oktin-engine), 8-symbol C-ABI (oktin-ffi), or OpenAI/Anthropic gateway (oktin-edge).",
+      "headline": "Oktin Documentation — Quick Start, Commands, Apps, and Developer Guide",
+      "description": "Simple step-by-step guide to install Oktin, run AI models locally, connect apps, and embed via Rust or C-ABI.",
       "url": "https://oktin-labs.github.io/docs/",
       "author": {
         "@type": "Organization",
@@ -102,15 +258,44 @@
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Documentation</span></nav>
         <h1>Documentation</h1>
-        <p>Everything needed to install Oktin, verify your hardware, and embed it via CLI, Rust, C-ABI, or HTTP/SSE.</p>
+        <p>Run AI models directly on your own computer in minutes. No Python, no Docker, and no complicated setup.</p>
       </div>
     </div>
 
     <section class="section">
       <div class="container">
-        <div class="doc-block" id="install">
-          <h2>1. Install</h2>
-          <p>Pre-built binaries are available for Linux (x86_64, ARM64), macOS Apple Silicon, and Windows (x86_64, ARM64).</p>
+        <nav class="doc-jump" aria-label="Jump to section">
+          <a href="#start">Quick Start (3 steps)</a>
+          <a href="#commands">Everyday Commands</a>
+          <a href="#apps">Connect to Apps</a>
+          <a href="#privacy">Privacy &amp; Safety</a>
+          <a href="#developers">For Developers</a>
+          <a href="#help">Troubleshooting</a>
+        </nav>
+
+        <div class="doc-block" id="start">
+          <h2>Start in 3 Easy Steps</h2>
+          <p>Oktin is a single tiny file (<strong>1.31 MiB</strong> for CPU, <strong>1.80 MiB</strong> with NVIDIA GPU support). Follow these three steps to get your first answer locally.</p>
+
+          <div class="doc-steps">
+            <div class="doc-step-card">
+              <span class="doc-step-num">Step 1</span>
+              <h3>Install Oktin</h3>
+              <p>Copy one command below for your computer (Windows, macOS, or Linux) and press Enter.</p>
+            </div>
+            <div class="doc-step-card">
+              <span class="doc-step-num">Step 2</span>
+              <h3>Check your device</h3>
+              <p>Run <code>oktin doctor</code> so Oktin automatically sees your CPU, RAM, and graphics card.</p>
+            </div>
+            <div class="doc-step-card">
+              <span class="doc-step-num">Step 3</span>
+              <h3>Ask your first question</h3>
+              <p>Run <code>oktin run</code> with a model name. Oktin downloads it once and runs it privately on your device.</p>
+            </div>
+          </div>
+
+          <h3>Step 1 — Install</h3>
           <div class="install-box" style="max-width: 100%;" data-tabs>
             <div class="install-tabs" role="tablist" aria-label="Install method">
               <button role="tab" id="d-unix" aria-selected="true" aria-controls="dp-unix">Linux / macOS</button>
@@ -131,35 +316,136 @@
               <button class="copy-btn" type="button">Copy</button>
             </div>
           </div>
+          <p class="doc-note"><strong>Which tab should I pick?</strong> Use <strong>Windows PowerShell</strong> on Windows 10/11, or <strong>Linux / macOS</strong> in your Terminal app. You only need <em>Build from Source</em> if you are a developer modifying the code.</p>
+
+          <h3>Steps 2 &amp; 3 — Run your first AI model</h3>
+          <div class="term-window">
+            <div class="term-header"><span>terminal</span><span>Quick Start</span></div>
+            <div class="code-panel">
+              <pre><code># Step 2: Check what hardware Oktin detects (CPU, RAM, GPU)
+oktin doctor
+
+# Step 3: Download a small fast model and ask a question
+oktin run Qwen/Qwen3-1.7B "Explain how rainbows work in two sentences."</code></pre>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <p class="doc-note doc-note-ok"><strong>Good to know:</strong> The very first time you run a model, Oktin downloads it from Hugging Face and saves it locally. After that, it runs directly from your disk with no extra conversion step.</p>
         </div>
 
-        <div class="doc-block" id="cli">
-          <h2>2. Headless CLI</h2>
-          <p>Every command ships with built-in <code>--help</code> and scriptable <code>--json</code> output.</p>
+        <div class="doc-block" id="commands">
+          <h2>Everyday Commands</h2>
+          <p>Here are the commands you will actually use most of the time, explained in plain English.</p>
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>oktin doctor</code></td>
+                  <td>Shows your CPU, available RAM, and whether a GPU is ready to speed things up.</td>
+                </tr>
+                <tr>
+                  <td><code>oktin pull &lt;org/model&gt;</code></td>
+                  <td>Downloads a model from Hugging Face without running it yet (for example: <code>Qwen/Qwen3-1.7B</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>oktin run &lt;org/model&gt; "..."</code></td>
+                  <td>Runs the model and prints the answer straight to your terminal.</td>
+                </tr>
+                <tr>
+                  <td><code>echo "Text" | oktin</code></td>
+                  <td>Sends text from another command or file into Oktin (handy for summaries and scripts).</td>
+                </tr>
+                <tr>
+                  <td><code>oktin bench --model &lt;name&gt;</code></td>
+                  <td>Measures how fast your computer generates text (tokens per second, wait time, and memory use).</td>
+                </tr>
+                <tr>
+                  <td><code>oktin serve --model &lt;path&gt;</code></td>
+                  <td>Keeps a model loaded in memory so apps or repeated prompts respond immediately.</td>
+                </tr>
+                <tr>
+                  <td><code>oktin help &lt;command&gt;</code></td>
+                  <td>Shows all options for any command (for example: <code>oktin help serve</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="doc-note"><strong>Tip for scripting:</strong> Add <code>--json</code> to commands like <code>oktin doctor --json</code> or <code>oktin zdr --check --json</code> to get clean machine-readable output.</p>
+        </div>
+
+        <div class="doc-block" id="apps">
+          <h2>Connect to Chat Apps &amp; Tools (<code>oktin-edge</code>)</h2>
+          <p>Want to use Oktin inside an existing AI app, IDE plugin, or tool that asks for an <strong>OpenAI</strong> or <strong>Anthropic</strong> API URL? Start the optional tiny helper called <code>oktin-edge</code> (<strong>0.48 MiB</strong> / <code>505,888 B</code>). It runs locally on your own computer so apps can talk to Oktin without sending data to the cloud.</p>
           <div class="term-window">
-            <div class="term-header"><span>cli</span><span>oktin</span></div>
+            <div class="term-header"><span>terminal</span><span>Local API for apps</span></div>
             <div class="code-panel">
-              <pre><code>oktin doctor --reprobe --json          # inspect hardware, SIMD, and GPU (oktin.doctor.v1)
-oktin parity --all-backends            # 18-op Canonical Parity Oracle check
-oktin zdr --check --json               # audit Zero Data Retention posture
-./scripts/verify_hardware.sh           # generate sanitized benchmark receipt
-oktin pull &lt;org/model&gt;                 # download Hugging Face SafeTensors
-oktin run &lt;org/model&gt; "Hello world"    # generate text directly
-echo "Summarize this." | oktin         # pipe stdin directly
-oktin serve --model &lt;path&gt; --device auto --quant q4
-oktin help serve                       # per-command help</code></pre>
+              <pre><code># Window 1: keep your model running in the background
+oktin serve --model &lt;model_path&gt; --device auto --quant q4
+
+# Window 2: open a local web address that OpenAI/Anthropic apps understand
+oktin-edge --bind 127.0.0.1:8080 --no-auth-loopback</code></pre>
               <button class="copy-btn" type="button">Copy</button>
+            </div>
+          </div>
+          <p class="doc-note"><strong>Safety first:</strong> <code>--no-auth-loopback</code> only works on <code>127.0.0.1</code> (your own computer). If you ever expose Oktin to another device on your network, an API key is required automatically.</p>
+          <details class="doc-details">
+            <summary>Show supported API routes (for app setup)</summary>
+            <div class="details-body">
+              <div class="code-panel" style="margin-top: 0.75rem;">
+                <pre><code>POST /v1/chat/completions   ·  POST /v1/completions      ·  POST /v1/responses
+POST /v1/messages           ·  POST /v1/messages/count_tokens
+GET  /v1/models/{id}        ·  POST /tokenize            ·  POST /detokenize
+POST /v1/embeddings         ·  POST /v1/rerank           ·  POST /v1/classify
+POST /v1/audio/transcriptions
+POST /v1/mode               ·  POST /v1/trim
+GET  /health                ·  GET  /metrics (localhost only)</code></pre>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="doc-block" id="privacy">
+          <h2>Privacy &amp; Safety (Plain English)</h2>
+          <p>Oktin is built to be <strong>private by default</strong>. Out of the box, your prompts and answers stay strictly in temporary memory (RAM) and are wiped when done.</p>
+          <div class="arch-grid">
+            <div class="arch-card">
+              <h3>Choose your privacy mode</h3>
+              <ul>
+                <li><strong><code>strict</code> (default):</strong> Nothing is saved to disk, no logs are written, and prompts are never reused across requests.</li>
+                <li><strong><code>ephemeral</code>:</strong> Same as strict, plus extra active memory wiping and a hint to keep data out of swap.</li>
+                <li><strong><code>standard</code> (opt-in):</strong> Lets you manually turn on caching or logging features when you want them.</li>
+              </ul>
+            </div>
+            <div class="arch-card">
+              <h3>Extra peace of mind</h3>
+              <ul>
+                <li><strong>100% offline lock:</strong> Set <code>OKTIN_OFFLINE=1</code> to block all internet downloads completely.</li>
+                <li><strong>Audit anytime:</strong> Run <code>oktin zdr --check</code> to verify your current privacy settings.</li>
+                <li><strong>Safe downloads:</strong> Official installers verify SHA-256 checksums before placing any file on your system.</li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <div class="doc-block" id="rust-sdk">
-          <h2>3. Rust SDK (<code>oktin-engine</code>)</h2>
-          <p>In-process pure-Rust engine with zero CLI parsing, zero HTTP server, and cooperative cancellation.</p>
-          <div class="term-window">
-            <div class="term-header"><span>rust</span><span>oktin-engine</span></div>
-            <div class="code-panel">
-              <pre><code>use oktin_engine::{DevicePolicy, EngineGovernorMode, GenerateParams, KvMode, OktinEngine};
+        <div class="doc-block" id="developers">
+          <h2>For Developers (Optional)</h2>
+          <p>You can skip this section if you only use the command line or chat apps. If you are building your own software, you can embed Oktin directly inside your app without spawning a separate server.</p>
+
+          <details class="doc-details">
+            <summary>Rust SDK (<code>oktin-engine</code>) — embed directly in Rust apps</summary>
+            <div class="details-body">
+              <p style="margin-top: 0.75rem; color: var(--text-muted); font-size: 0.92rem;">Pure-Rust in-process engine with zero CLI parsing, zero HTTP overhead, and cooperative cancellation.</p>
+              <div class="term-window">
+                <div class="term-header"><span>rust</span><span>oktin-engine</span></div>
+                <div class="code-panel">
+                  <pre><code>use oktin_engine::{DevicePolicy, EngineGovernorMode, GenerateParams, KvMode, OktinEngine};
 use oktin_protocol::TokenEvent;
 use std::sync::{atomic::AtomicBool, Arc};
 
@@ -180,19 +466,20 @@ engine.generate_text(
         }
     },
 )?;</code></pre>
-              <button class="copy-btn" type="button">Copy</button>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          </details>
 
-        <div class="doc-block" id="c-abi">
-          <h2>4. C-ABI (<code>oktin-ffi</code>)</h2>
-          <p>Compiles to <code>cdylib</code> and <code>staticlib</code> (773 KiB <code>liboktin_ffi.so</code>) with <code>include/oktin.h</code> for Python, Go, Node, Bun, Swift, Zig, and C#. All 8 exported functions are wrapped in <code>catch_unwind</code>:</p>
-          <p><code>oktin_abi_version</code>, <code>oktin_engine_load</code>, <code>oktin_engine_generate</code>, <code>oktin_engine_generate_text</code>, <code>oktin_engine_cancel</code>, <code>oktin_engine_trim</code>, <code>oktin_engine_stats_json</code>, <code>oktin_engine_free</code>.</p>
-          <div class="term-window">
-            <div class="term-header"><span>python</span><span>ctypes</span></div>
-            <div class="code-panel">
-              <pre><code>import ctypes, sys
+          <details class="doc-details">
+            <summary>Python / C / Go / Node (<code>oktin-ffi</code>) — 8-function C-ABI</summary>
+            <div class="details-body">
+              <p style="margin-top: 0.75rem; color: var(--text-muted); font-size: 0.92rem;">Compiles to <code>cdylib</code> and <code>staticlib</code> with <code>include/oktin.h</code>. Exported functions: <code>oktin_abi_version</code>, <code>oktin_engine_load</code>, <code>oktin_engine_generate</code>, <code>oktin_engine_generate_text</code>, <code>oktin_engine_cancel</code>, <code>oktin_engine_trim</code>, <code>oktin_engine_stats_json</code>, <code>oktin_engine_free</code>.</p>
+              <div class="term-window">
+                <div class="term-header"><span>python</span><span>ctypes</span></div>
+                <div class="code-panel">
+                  <pre><code>import ctypes, sys
 
 CB = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_void_p)
 lib = ctypes.CDLL("./target/release/liboktin_ffi.so")
@@ -208,58 +495,42 @@ def on_token(_id, text, _user):
 
 lib.oktin_engine_generate_text(handle, b"Explain Rust ownership.", 64, 0.0, on_token, None)
 lib.oktin_engine_free(handle)</code></pre>
-              <button class="copy-btn" type="button">Copy</button>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
+
+          <details class="doc-details">
+            <summary>Architecture &amp; hardware verification (<code>oktin parity</code>)</summary>
+            <div class="details-body">
+              <p style="margin-top: 0.75rem; color: var(--text-muted); font-size: 0.92rem;">Oktin uses a strict 4-tier workspace layout: <strong>Tier 0</strong> Foundations (<code>protocol</code>, <code>hw</code>, <code>kv</code>, <code>loader</code>, <code>quant</code>, <code>scheduler</code>, <code>ipc</code>) → <strong>Tier 1</strong> Contract (<code>backend</code>, <code>tokenizer</code>) → <strong>Tier 2</strong> Backends (<code>core</code>, <code>cuda</code>, <code>rocm</code>, <code>metal</code>, <code>vulkan</code>) → <strong>Tier 3</strong> Surfaces (<code>engine</code>, <code>ffi</code>, <code>daemon</code>, <code>oktin-edge</code>).</p>
+              <div class="term-window">
+                <div class="term-header"><span>terminal</span><span>Verification</span></div>
+                <div class="code-panel">
+                  <pre><code>oktin parity --all-backends    # check 18 core math ops against reference
+./scripts/verify_hardware.sh   # produce a clean hardware benchmark receipt</code></pre>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
 
-        <div class="doc-block" id="http-gateway">
-          <h2>5. HTTP/SSE Gateway (<code>oktin-edge</code>)</h2>
-          <p>Optional <code>491 KiB</code> (<code>503,112 B</code>) loopback gateway for OpenAI and Anthropic clients with mandatory API key on non-loopback binds, <code>ZeroizeBuf</code> request wiping, 16 MiB body cap (<code>413</code>), header limits (<code>431</code>), connection admission control (<code>--max-connections</code>, default <code>256</code>, HTTP <code>503</code>), cross-origin CSRF guard (<code>403</code>), <code>502</code>/SSE error propagation, and per-request sampling isolation.</p>
-          <div class="term-window">
-            <div class="term-header"><span>bash</span><span>oktin-edge</span></div>
-            <div class="code-panel">
-              <pre><code># Terminal 1: start the Oktin inference daemon
-oktin serve --model &lt;model_path&gt; --device auto --quant q4
-
-# Terminal 2: start the local OpenAI/Anthropic HTTP gateway
-oktin-edge --bind 127.0.0.1:8080 --no-auth-loopback
-
-# Routes:
-#   POST /v1/chat/completions  ·  POST /v1/completions  ·  POST /v1/responses
-#   POST /v1/messages          ·  POST /v1/messages/count_tokens
-#   GET  /v1/models/{id}       ·  POST /tokenize        ·  POST /detokenize
-#   POST /v1/embeddings        ·  POST /v1/rerank       ·  POST /v1/classify
-#   POST /v1/audio/transcriptions
-#   POST /v1/mode   ·   POST /v1/trim
-#   GET  /health    ·   GET  /metrics (localhost-only)</code></pre>
-              <button class="copy-btn" type="button">Copy</button>
+        <div class="doc-block" id="help">
+          <h2>Quick Troubleshooting</h2>
+          <div class="doc-faq">
+            <div class="doc-faq-item">
+              <h3>Do I need an expensive GPU?</h3>
+              <p>No. Oktin runs on regular CPUs too. If you have a supported NVIDIA or AMD GPU, Oktin uses it automatically — add <code>--device cpu</code> anytime if you want CPU-only.</p>
             </div>
-          </div>
-        </div>
-
-        <div class="doc-block" id="architecture">
-          <h2>6. Architecture &amp; Zero Data Retention</h2>
-          <div class="arch-grid">
-            <div class="arch-card">
-              <h3>Strict 4-tier DAG</h3>
-              <ul>
-                <li><strong>Tier 0:</strong> <code>oktin-protocol</code>, <code>oktin-hw</code>, <code>oktin-kv</code>, <code>oktin-loader</code>, <code>oktin-quant</code>, <code>oktin-scheduler</code>, <code>oktin-ipc</code></li>
-                <li><strong>Tier 1:</strong> <code>oktin-backend</code> (18-op trait &amp; Parity Oracle), <code>oktin-tokenizer</code></li>
-                <li><strong>Tier 2:</strong> <code>oktin-core</code>, <code>oktin-cuda</code>, <code>oktin-rocm</code>, <code>oktin-metal</code>, <code>oktin-vulkan</code></li>
-                <li><strong>Tier 3:</strong> <code>oktin-engine</code>, <code>oktin-ffi</code>, <code>oktin-daemon</code>, <code>sidecars/oktin-edge</code></li>
-              </ul>
+            <div class="doc-faq-item">
+              <h3>Why was the first run slower?</h3>
+              <p>The first run downloads the model and prepares it for your hardware. Run <code>oktin serve</code> to keep it warm in memory so later prompts start instantly.</p>
             </div>
-            <div class="arch-card">
-              <h3>ZDR modes</h3>
-              <ul>
-                <li><strong><code>strict</code> (default):</strong> No disk KV spill, no run logs, no cross-request prefix reuse, volatile buffer zeroing.</li>
-                <li><strong><code>ephemeral</code>:</strong> Adds active device zeroization and <code>mlock</code> hint.</li>
-                <li><strong><code>standard</code> (opt-in):</strong> Allows explicit flags for KV spill, stateless telemetry, or prefix cache.</li>
-                <li><strong>Offline lock:</strong> Set <code>OKTIN_OFFLINE=1</code> to block all outbound downloads.</li>
-                <li><strong>Private IPC:</strong> Uses <code>$XDG_RUNTIME_DIR/oktin/oktin.sock</code> (<code>0700</code> dir / <code>0600</code> socket) with symlink/UID checks.</li>
-                <li><strong>Supply chain:</strong> Deterministic CycloneDX 1.5 SBOM, SLSA build provenance, and fail-closed SHA-256 installers.</li>
-              </ul>
+            <div class="doc-faq-item">
+              <h3>Can I use Oktin completely offline?</h3>
+              <p>Yes. After downloading a model once with <code>oktin pull</code>, set <code>OKTIN_OFFLINE=1</code> and Oktin will never access the internet.</p>
             </div>
           </div>
         </div>
