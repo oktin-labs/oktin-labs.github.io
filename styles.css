@@ -147,6 +147,15 @@ pre code {
   height: 32px;
 }
 
+.nav-inner .logo-tile-sm {
+  width: 48px;
+  height: 48px;
+}
+
+.nav-inner .logo-tile-sm img {
+  height: 46px;
+}
+
 .logo-tile-lg {
   width: 76px;
   height: 76px;
