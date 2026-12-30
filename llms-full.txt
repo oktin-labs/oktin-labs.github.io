@@ -136,4 +136,4 @@ Enforced automatically by `crates/oktin-engine/tests/workspace_dag.rs`:
 - Issues: https://github.com/oktin-labs/oktin/issues
 - Releases: https://github.com/oktin-labs/oktin/releases
 - Security advisories: https://github.com/oktin-labs/oktin/security/advisories
-- Sponsors: https://github.com/sponsors/oktin-labs
+- Sponsors: https://github.com/sponsors/alifakbxr
