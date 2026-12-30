@@ -6,11 +6,13 @@
   --surface: #13171d;
   --border: #232832;
   --border-strong: #323946;
-  --text: #f3f4f6;
-  --text-muted: #9ca3af;
+  --text: #faf8f5;
+  --text-muted: #a3adb8;
   --text-dim: #6b7280;
-  --btn-bg: #f3f4f6;
-  --btn-fg: #0b0d10;
+  --btn-bg: #f97316;
+  --btn-fg: #111318;
+  --accent: #f97316;
+  --accent-soft: #fdba74;
   --term-bg: #0d1015;
   --term-bar: #161a21;
   --term-border: #262c36;
@@ -34,11 +36,13 @@
     --surface: #ffffff;
     --border: #e5e7eb;
     --border-strong: #d1d5db;
-    --text: #111827;
+    --text: #111318;
     --text-muted: #4b5563;
     --text-dim: #6b7280;
-    --btn-bg: #111827;
-    --btn-fg: #ffffff;
+    --btn-bg: #f97316;
+    --btn-fg: #111318;
+    --accent: #ea580c;
+    --accent-soft: #f97316;
     --term-bg: #111318;
     --term-bar: #1a1d24;
     --term-border: #262a33;
@@ -56,11 +60,13 @@ html[data-theme="light"] {
   --surface: #ffffff;
   --border: #e5e7eb;
   --border-strong: #d1d5db;
-  --text: #111827;
+  --text: #111318;
   --text-muted: #4b5563;
   --text-dim: #6b7280;
-  --btn-bg: #111827;
-  --btn-fg: #ffffff;
+  --btn-bg: #f97316;
+  --btn-fg: #111318;
+  --accent: #ea580c;
+  --accent-soft: #f97316;
   --term-bg: #111318;
   --term-bar: #1a1d24;
   --term-border: #262a33;
@@ -1402,7 +1408,7 @@ html[data-theme="dark"] .cl-latest {
   display: block;
   height: 100%;
   border-radius: 2px;
-  background: var(--ok);
+  background: var(--accent);
 }
 
 .lp-bench-card p {
@@ -1441,7 +1447,7 @@ html[data-theme="dark"] .cl-latest {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--text-dim);
+  color: var(--accent-soft);
 }
 
 .lp-bento-card h3 {
