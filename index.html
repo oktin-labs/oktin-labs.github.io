@@ -118,52 +118,32 @@
 
   <main id="main">
     <section class="lp-hero" id="top">
-      <div class="container lp-hero-grid">
-        <div class="lp-hero-copy">
-          <a class="release-pill lp-pill" href="/changelog/">
-            <span class="release-tag">v0.1.4.3</span>
-            <span>Sub-2 MiB CUDA binary, BF16 Split-K &amp; Qwen3.5 loader</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
+      <div class="container">
+        <a class="release-pill lp-pill" href="/changelog/">
+          <span class="release-tag">v0.1.4.3</span>
+          <span>Sub-2 MiB CUDA binary, BF16 Split-K &amp; Qwen3.5 loader</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
 
-          <h1>Local AI inference.<br />Under 2&nbsp;MiB.</h1>
-          <p class="lp-lead">
-            A pure-Rust engine with native GPU kernels that runs Hugging&nbsp;Face <code>SafeTensors</code> directly. No Python. No Docker. No GGUF conversion. Private by default.
-          </p>
-
-          <div class="install-box lp-install" data-tabs id="install">
-            <div class="install-tabs" role="tablist" aria-label="Install method">
-              <button role="tab" id="tab-unix" aria-selected="true" aria-controls="panel-unix">macOS / Linux</button>
-              <button role="tab" id="tab-win" aria-selected="false" aria-controls="panel-win" tabindex="-1">Windows</button>
-              <button role="tab" id="tab-src" aria-selected="false" aria-controls="panel-src" tabindex="-1">Source</button>
-            </div>
-            <div class="code-panel" role="tabpanel" id="panel-unix" aria-labelledby="tab-unix">
-              <pre><code>curl -fsSL https://raw.githubusercontent.com/oktin-labs/oktin/main/install.sh | bash</code></pre>
-              <button class="copy-btn" type="button" aria-label="Copy install command">Copy</button>
-            </div>
-            <div class="code-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
-              <pre><code>irm https://raw.githubusercontent.com/oktin-labs/oktin/main/install.ps1 | iex</code></pre>
-              <button class="copy-btn" type="button" aria-label="Copy Windows install command">Copy</button>
-            </div>
-            <div class="code-panel" role="tabpanel" id="panel-src" aria-labelledby="tab-src" hidden>
-              <pre><code>git clone https://github.com/oktin-labs/oktin.git && cd oktin && ./install.sh</code></pre>
-              <button class="copy-btn" type="button" aria-label="Copy build command">Copy</button>
+        <div class="lp-hero-grid">
+          <div class="lp-hero-copy">
+            <h1>Local AI inference.<br />Under 2&nbsp;MiB.</h1>
+            <p class="lp-lead">
+              A pure-Rust engine with native GPU kernels that runs Hugging&nbsp;Face <code>SafeTensors</code> directly. No Python. No Docker. No GGUF conversion. Private by default.
+            </p>
+            <div class="lp-cta">
+              <a class="btn btn-primary" href="/docs/">Get Started</a>
+              <a class="btn" href="https://github.com/oktin-labs/oktin">GitHub</a>
+              <a class="btn" href="https://github.com/sponsors/alifakbxr">Sponsor</a>
             </div>
           </div>
 
-          <div class="lp-cta">
-            <a class="btn btn-primary" href="/docs/">Get Started</a>
-            <a class="btn" href="https://github.com/oktin-labs/oktin">GitHub</a>
-            <a class="btn" href="https://github.com/sponsors/alifakbxr">Sponsor</a>
-          </div>
-        </div>
-
-        <aside class="term-window lp-receipt" aria-label="Sample Oktin benchmark output">
-          <div class="term-header">
-            <span>oktin bench</span>
-            <span>Tesla T4 · Qwen3-4B Q4</span>
-          </div>
-          <pre class="lp-term-body"><code><span class="t-dim">$</span> oktin run Qwen/Qwen3-4B "Explain ownership."
+          <aside class="term-window lp-receipt" aria-label="Sample Oktin benchmark output">
+            <div class="term-header">
+              <span>oktin bench</span>
+              <span>Tesla T4 · Qwen3-4B Q4</span>
+            </div>
+            <pre class="lp-term-body"><code><span class="t-dim">$</span> oktin run Qwen/Qwen3-4B "Explain ownership."
 <span class="t-ok">ready</span>  load 576 ms · ttft 39.3 ms · 425 MiB RSS
 
 <span class="t-dim">=== Oktin Bench Receipt ===</span>
@@ -172,7 +152,28 @@ Peak RSS     <span class="t-hi">425 MiB</span>      (llama.cpp: 2,708)
 Peak VRAM    2,701 MiB
 Binary       1.80 MiB     (0 Python / 0 cuBLAS)
 Privacy      ZdrMode::Strict (RAM-only)</code></pre>
-        </aside>
+          </aside>
+        </div>
+
+        <div class="install-box lp-install-wide" data-tabs id="install">
+          <div class="install-tabs" role="tablist" aria-label="Install method">
+            <button role="tab" id="tab-unix" aria-selected="true" aria-controls="panel-unix">macOS / Linux</button>
+            <button role="tab" id="tab-win" aria-selected="false" aria-controls="panel-win" tabindex="-1">Windows</button>
+            <button role="tab" id="tab-src" aria-selected="false" aria-controls="panel-src" tabindex="-1">Source</button>
+          </div>
+          <div class="code-panel" role="tabpanel" id="panel-unix" aria-labelledby="tab-unix">
+            <pre><code>curl -fsSL https://raw.githubusercontent.com/oktin-labs/oktin/main/install.sh | bash</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy install command">Copy</button>
+          </div>
+          <div class="code-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
+            <pre><code>irm https://raw.githubusercontent.com/oktin-labs/oktin/main/install.ps1 | iex</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy Windows install command">Copy</button>
+          </div>
+          <div class="code-panel" role="tabpanel" id="panel-src" aria-labelledby="tab-src" hidden>
+            <pre><code>git clone https://github.com/oktin-labs/oktin.git && cd oktin && ./install.sh</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy build command">Copy</button>
+          </div>
+        </div>
       </div>
     </section>
 

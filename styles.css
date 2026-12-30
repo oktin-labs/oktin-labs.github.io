@@ -1232,54 +1232,54 @@ html[data-theme="dark"] .cl-latest {
 
 /* Redesigned Landing Page (Asymmetric Hero, Stats Strip, Bench Bars, Bento) */
 .lp-hero {
-  padding: 4.5rem 0 4rem;
+  padding: 3.75rem 0 3.25rem;
 }
 
 .lp-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: 2.25rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
 }
 
 .lp-pill {
   flex-wrap: wrap;
   max-width: 100%;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.5rem;
   text-align: left;
   line-height: 1.35;
 }
 
 .lp-hero-copy h1 {
   margin: 0 0 1rem;
-  font-size: clamp(2.35rem, 5vw, 3.85rem);
+  font-size: clamp(2.4rem, 4.6vw, 3.75rem);
   line-height: 1.06;
   letter-spacing: -0.04em;
   font-weight: 800;
 }
 
 .lp-lead {
-  margin: 0 0 1.6rem;
-  font-size: clamp(1rem, 1.6vw, 1.14rem);
+  margin: 0 0 1.65rem;
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
   line-height: 1.6;
   color: var(--text-muted);
-  max-width: 48ch;
+  max-width: 50ch;
 }
 
-.lp-install {
+.lp-install-wide {
   max-width: 100%;
-  margin: 0 0 1.35rem;
+  margin: 2.25rem 0 0;
 }
 
 .install-box .code-panel pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   overflow-x: visible;
-  padding: 0.95rem 4.75rem 0.95rem 1rem;
+  padding: 1rem 5rem 1rem 1.15rem;
 }
 
 .install-box .code-panel pre code {
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   line-height: 1.55;
 }
 
