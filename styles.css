@@ -1237,8 +1237,8 @@ html[data-theme="dark"] .cl-latest {
 
 .lp-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 2.5rem;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 2.25rem;
   align-items: center;
 }
 
@@ -1269,6 +1269,18 @@ html[data-theme="dark"] .cl-latest {
 .lp-install {
   max-width: 100%;
   margin: 0 0 1.35rem;
+}
+
+.install-box .code-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: visible;
+  padding: 0.95rem 4.75rem 0.95rem 1rem;
+}
+
+.install-box .code-panel pre code {
+  font-size: 0.8rem;
+  line-height: 1.55;
 }
 
 .lp-cta {
