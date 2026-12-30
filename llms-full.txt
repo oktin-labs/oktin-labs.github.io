@@ -4,7 +4,7 @@ Canonical site: https://oktin-labs.github.io/
 Source repository: https://github.com/oktin-labs/oktin
 Organization: Oktin Labs (https://github.com/oktin-labs)
 License: Licensed under Apache-2.0 (personal, academic, and commercial use permitted)
-Current release: v0.1.4.3 (2026-12-31)
+Current release: v0.1.4.4 (2026-12-31)
 
 ## What Oktin Is
 
@@ -12,9 +12,9 @@ Oktin is a pure, headless LLM inference engine written in Rust. Its scope is int
 
 ## Verified Footprint & Supply Chain
 
-- Release binary (`oktin`, CPU-only): 1.369 MiB (1,435,872 B)
-- Release binary (`oktin`, with NVIDIA CUDA + NVRTC; dynamically loads host driver): 1.919 MiB (2,011,696 B)
-- Gateway sidecar (`oktin-edge`): 0.480 MiB (503,112 B)
+- Release binary (`oktin`, CPU-only): 1.31 MiB (1,376,448 B)
+- Release binary (`oktin`, with NVIDIA CUDA + NVRTC; dynamically loads host driver): 1.80 MiB (1,887,992 B)
+- Gateway sidecar (`oktin-edge`): 0.48 MiB (505,888 B)
 - C-ABI shared library (`liboktin_ffi.so`): 773 KiB (791,200 B)
 - Optional HTTP/SSE gateway (`oktin-edge`): 465 KiB (476,024 B)
 - Workspace dependencies: 30 crates total
@@ -37,7 +37,7 @@ Oktin separates implemented/compiled from hardware-validated:
 - CPU (x86_64 AVX-512, AVX2, scalar; ARM64 NEON/dotprod with `OnceLock`-cached dispatch): Implemented, tested, hardware-validated on x86_64; ARM64 CI-compiled awaiting physical hardware receipt.
 - SBC RAM budget (`oktin-hw`): `SharedDevice` OS reserve clamped to `[512, 2048] MiB` on `<= 8 GiB` systems (Raspberry Pi 4B/5, 2–8 GiB SBCs).
 - NVIDIA CUDA (Mini-LLM-BLAS Q4 DP4A/BF16 prefill, `cudaDeviceScheduleBlockingSync`, NVRTC probe): Implemented, tested, hardware-validated on RTX 3050 Laptop GPU (4 GiB).
-- Vulkan 1.3 (18/18 FP64-free SPIR-V shaders): Implemented, shader-validated with glslangValidator, live parity tested; awaiting community hardware receipts.
+- Vulkan 1.3 (18/18 FP64-free SPIR-V shaders): Shader/compute-validated on Intel Arc A750 (18/18 SPIR-V + VK_LAYER_KHRONOS_validation 0 errors), DEVICE_LOCAL staging, dedicated COMPUTE queue preference, and live Vulkan parity wired into `oktin parity --all-backends`.
 - AMD ROCm / HIP: Daemon `Q4_G64` dispatch (`rocm_loader.rs`), GPU banner detection, and 6-kernel live HIP `oktin parity --all-backends` wired (#65). Partial hardware receipts on R9700 + RX 7800 XT detection (#49) and raw HIP kernels on RX 9070 XT (#53); live end-to-end daemon hardware verification pending in #54.
 - Apple Metal: Implemented, CI-compiled on macOS Apple Silicon, Parity Oracle tested; awaiting physical Apple Silicon runs.
 
@@ -61,11 +61,13 @@ cd oktin
 ```
 Pass `--cpu` or `--cuda` to `./install.sh` to override auto-detection.
 
-## Measured Reference Benchmarks (v0.1.4.3, Q4)
+## Measured Reference Benchmarks (v0.1.4.4, Q4)
 - `qwen3-1.7b` A100-SXM4-40GB (`sm_80`, `k8v4`, #100): 387.84 tok/s decode, 26.18 ms TTFT, 3171 MiB VRAM.
 - `qwen3-14b` A100-SXM4-40GB (`sm_80`, `k8v4`, #100): 103.42 tok/s decode, 161.30 ms TTFT, 11915 MiB VRAM.
 - `qwen2.5-3b-instruct` RTX 2080 Ti (`sm_75`, Win11, #39): 200.16 tok/s decode, 26.54 ms TTFT.
-- `qwen3-1.7b` RTX 3050 Laptop (`sm_86`, 4 GiB): 142.18 tok/s decode, 52.66 ms TTFT, 496 MiB peak RSS, 1145 MiB VRAM.
+- `qwen3-1.7b` RTX 3050 Laptop (`sm_86`, 4 GiB): 159.93 tok/s decode, 53.28 ms TTFT, 497 MiB peak RSS, 1117 MiB VRAM.
+- `qwen3-4b` Tesla T4 (`sm_75`, 15 GiB, Colab 8vCPU): 90.71 tok/s decode, 39.3 ms TTFT, 425 MiB RSS, 2701 MiB VRAM.
+- `qwen2.5-0.5b-instruct` RX 9070 XT (`gfx1201`, WSL2 ROCm, #54): 117.22 tok/s decode, 71.10 ms TTFT, 2141 MiB RSS, 313 MiB VRAM.
 - `qwen2.5-1.5b-instruct` Radxa Dragon Q8B (ARM64 CPU, #95): 24.39 tok/s decode, 509.68 ms TTFT, 894 MiB RSS.
 - `qwen2.5-1.5b-instruct` Radxa Cubie A5E (ARM64 `A55`, #97): 4.04 tok/s decode, 4646 ms TTFT, 840 MiB RSS.
 

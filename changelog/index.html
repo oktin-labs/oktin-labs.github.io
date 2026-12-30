@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Changelog — Oktin</title>
-  <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.3." />
+  <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.4." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
   <meta name="theme-color" content="#ffffff" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oktin Labs" />
   <meta property="og:title" content="Changelog — Oktin" />
-  <meta property="og:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.3." />
+  <meta property="og:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.4." />
   <meta property="og:url" content="https://oktin-labs.github.io/changelog/" />
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -25,7 +25,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Changelog — Oktin" />
-  <meta name="twitter:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.3." />
+  <meta name="twitter:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.4." />
   <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -36,7 +36,7 @@
     {
       "@type": "CollectionPage",
       "name": "Oktin Changelog",
-      "description": "Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.3.",
+      "description": "Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.4.",
       "url": "https://oktin-labs.github.io/changelog/",
       "isPartOf": {
         "@id": "https://oktin-labs.github.io/#website"
@@ -104,7 +104,26 @@
         <ol class="changelog">
           <li class="cl-item">
             <div class="cl-meta">
-              <span class="cl-ver">v0.1.4.3 <span class="cl-latest">Latest</span></span>
+              <span class="cl-ver">v0.1.4.4 <span class="cl-latest">Latest</span></span>
+              <time datetime="2026-12-31">Dec 31, 2026</time>
+            </div>
+            <div class="cl-body">
+              <h3>Vulkan <code>DEVICE_LOCAL</code> staging, dedicated compute queue, live parity &amp; <code>doctor</code> JSON fixes</h3>
+              <p><strong>Added</strong></p>
+              <ul>
+                <li>Vulkan <code>DEVICE_LOCAL</code> staging &amp; dedicated compute queue (thanks <code>scarsaiyan</code> on <code>r/IntelArc</code>): added <code>create_device_buffer_staged()</code> (host-visible staging buffer + <code>vkCmdCopyBuffer</code> into <code>DEVICE_LOCAL</code> VRAM, works with ReBAR on or off with host-coherent fallback) and preferred compute-only queue families (no <code>GRAPHICS</code> bit, e.g. <code>qfam[1]</code> on Intel Arc A750).</li>
+                <li>Live Vulkan parity in <code>oktin parity --all-backends</code>: added <code>oktin_vulkan::run_live_vulkan_parity()</code> (<code>vulkan_q4_g64_gemv</code> and <code>vulkan_rmsnorm_f32</code>).</li>
+              </ul>
+              <p><strong>Fixed</strong></p>
+              <ul>
+                <li><code>oktin doctor --reprobe</code> JSON &amp; Vulkan GPU reporting: silenced <code>cpu_bw_probe</code> log line before JSON stdout, populated <code>gpu.available</code> / <code>gpu.name</code> / <code>gpu.sm</code> / <code>gpus[]</code> for Vulkan GPUs, and updated <code>gpu_backend_status</code> for <code>--features vulkan</code>.</li>
+                <li>Verified release binary sizes: <strong>1.31 MiB</strong> CPU-only (<code>1,376,448 B</code>) · <strong>1.80 MiB</strong> CUDA+NVRTC (<code>1,887,992 B</code>) · <strong>0.48 MiB</strong> <code>oktin-edge</code> (<code>505,888 B</code>).</li>
+              </ul>
+            </div>
+          </li>
+          <li class="cl-item">
+            <div class="cl-meta">
+              <span class="cl-ver">v0.1.4.3</span>
               <time datetime="2026-12-31">Dec 31, 2026</time>
             </div>
             <div class="cl-body">

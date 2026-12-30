@@ -143,13 +143,15 @@
         </p>
 
         <div class="arch-card" style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
-          <h3>Measured Reference Benchmarks (<code>v0.1.4.3</code>, Q4)</h3>
-          <p style="color: var(--text-muted); margin: 0 0 0.75rem; font-size: 0.94rem;">All numbers below are from real hardware on Oktin <code>v0.1.4.3</code> with <code>cudaDeviceScheduleBlockingSync</code>, Elastic Governor, and fused GPU Gumbel-Max sampling:</p>
+          <h3>Measured Reference Benchmarks (<code>v0.1.4.4</code>, Q4)</h3>
+          <p style="color: var(--text-muted); margin: 0 0 0.75rem; font-size: 0.94rem;">All numbers below are from real hardware on Oktin <code>v0.1.4.4</code> with <code>cudaDeviceScheduleBlockingSync</code>, Elastic Governor, and fused GPU Gumbel-Max sampling:</p>
           <ul>
             <li><strong><code>qwen3-1.7b</code> (<code>A100-SXM4-40GB</code>, <code>sm_80</code>, <code>k8v4</code>, #100):</strong> <code>26.18 ms</code> TTFT, <strong>387.84 tok/s</strong> decode, <code>3,171 MiB</code> VRAM.</li>
             <li><strong><code>qwen3-14b</code> (<code>A100-SXM4-40GB</code>, <code>sm_80</code>, <code>k8v4</code>, #100):</strong> <code>161.30 ms</code> TTFT, <strong>103.42 tok/s</strong> decode, <code>11,915 MiB</code> VRAM.</li>
             <li><strong><code>qwen2.5-3b-instruct</code> (<code>RTX 2080 Ti</code>, <code>sm_75</code>, Win11, #39):</strong> <code>26.54 ms</code> TTFT, <strong>200.16 tok/s</strong> decode.</li>
-            <li><strong><code>qwen3-1.7b</code> (<code>RTX 3050 Laptop</code>, <code>sm_86</code>, 4 GiB):</strong> <code>52.66 ms</code> TTFT, <strong>142.18 tok/s</strong> decode, <code>496 MiB</code> peak RSS, <code>1,145 MiB</code> VRAM.</li>
+            <li><strong><code>qwen3-1.7b</code> (<code>RTX 3050 Laptop</code>, <code>sm_86</code>, 4 GiB):</strong> <code>53.28 ms</code> TTFT, <strong>159.93 tok/s</strong> decode, <code>497 MiB</code> peak RSS, <code>1,117 MiB</code> VRAM.</li>
+            <li><strong><code>qwen3-4b</code> (<code>Tesla T4</code>, <code>sm_75</code>, 15 GiB, Colab 8vCPU):</strong> <code>39.3 ms</code> TTFT, <strong>90.71 tok/s</strong> decode, <code>425 MiB</code> RSS / <code>2,701 MiB</code> VRAM.</li>
+            <li><strong><code>qwen2.5-0.5b-instruct</code> (<code>RX 9070 XT</code>, <code>gfx1201</code>, WSL2 ROCm, #54):</strong> <code>71.10 ms</code> TTFT, <strong>117.22 tok/s</strong> decode, <code>2,141 MiB</code> RSS / <code>313 MiB</code> VRAM.</li>
             <li><strong><code>qwen2.5-1.5b-instruct</code> (<code>Radxa Dragon Q8B</code>, ARM64 CPU, #95):</strong> <code>509.68 ms</code> TTFT, <strong>24.39 tok/s</strong> decode, <code>894 MiB</code> RSS.</li>
             <li><strong><code>qwen2.5-1.5b-instruct</code> (<code>Radxa Cubie A5E</code>, ARM64 <code>A55</code>, #97):</strong> <code>4,646 ms</code> TTFT, <strong>4.04 tok/s</strong> decode, <code>840 MiB</code> RSS.</li>
           </ul>
