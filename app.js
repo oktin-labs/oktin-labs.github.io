@@ -1,27 +1,9 @@
 (() => {
   "use strict";
 
-  // Theme toggle (dark default, follows system prefers-color-scheme, saved in localStorage)
-  const root = document.documentElement;
-  const prefersLight = () =>
-    window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-  const currentTheme = () => {
-    const attr = root.getAttribute("data-theme");
-    if (attr === "dark" || attr === "light") return attr;
-    return prefersLight() ? "light" : "dark";
-  };
-  const saved = localStorage.getItem("oktin-theme");
-  if (saved === "dark" || saved === "light") {
-    root.setAttribute("data-theme", saved);
-  }
-
-  const themeBtn = document.getElementById("theme-toggle");
-  const syncThemeLabel = () => {
-    if (!themeBtn) return;
-    const isDark = currentTheme() === "dark";
-    themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-  };
-  syncThemeLabel();
+  // Single clean warm-light theme (clear any legacy saved dark theme preference)
+  try { localStorage.removeItem("oktin-theme"); } catch {}
+  document.documentElement.removeAttribute("data-theme");
 
   // Live GitHub Stars count (stale-while-revalidate localStorage cache + shields.io fallback)
   const starsEl = document.getElementById("gh-stars");
@@ -95,15 +77,6 @@
         })
         .catch(() => {});
     }
-  }
-
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const next = currentTheme() === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("oktin-theme", next);
-      syncThemeLabel();
-    });
   }
 
   // Mobile nav toggle
