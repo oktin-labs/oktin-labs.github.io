@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Changelog — Oktin</title>
-  <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.1." />
+  <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.2." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
   <meta name="theme-color" content="#ffffff" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oktin Labs" />
   <meta property="og:title" content="Changelog — Oktin" />
-  <meta property="og:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.1." />
+  <meta property="og:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.2." />
   <meta property="og:url" content="https://oktin-labs.github.io/changelog/" />
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -25,7 +25,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Changelog — Oktin" />
-  <meta name="twitter:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.1." />
+  <meta name="twitter:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.2." />
   <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -36,7 +36,7 @@
     {
       "@type": "CollectionPage",
       "name": "Oktin Changelog",
-      "description": "Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.1.",
+      "description": "Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.2.",
       "url": "https://oktin-labs.github.io/changelog/",
       "isPartOf": {
         "@id": "https://oktin-labs.github.io/#website"
@@ -109,7 +109,26 @@
         <ol class="changelog">
           <li class="cl-item">
             <div class="cl-meta">
-              <span class="cl-ver">v0.1.4.1 <span class="cl-latest">Latest</span></span>
+              <span class="cl-ver">v0.1.4.2 <span class="cl-latest">Latest</span></span>
+              <time datetime="2026-12-30">Dec 30, 2026</time>
+            </div>
+            <div class="cl-body">
+              <h3>CUDA/CPU hardening, GPU Gumbel-Max sampling, ROCm VRAM-resident decode &amp; ARM64/SBC fixes</h3>
+              <p><strong>Added</strong></p>
+              <ul>
+                <li>CUDA &amp; CPU performance hardening (#96, thanks <code>@AnandaAp</code>): FlashDecoding Split-K, <code>sm_75+</code> INT8 MMA prefill, <code>hd128_q4</code> FlashAttention, <code>sm_50</code> FP32 bypass, 8-row NTA/AVX2 CPU saturation, SIMD Q4 quantization &amp; 4-row tiled packing, Adaptive KV Guard, opt-in <code>--shed-noise</code>, pinned H2D upload, and load-timing telemetry.</li>
+                <li>Serving &amp; multi-batch foundations (#101): fused GPU Gumbel-Max sampling (<code>oktin_gumbel_argmax_f32</code>, 4-byte D2H across all CUDA decode/graph/prefill paths) plus <code>dynamic_kv_block_capacity</code>, <code>PagedKvAllocator</code>, <code>BlockPrefixCache</code> (domain-separated chained 64-bit hashes + volatile ZDR zeroization), <code>BatchedGraphBucketRegistry</code> (<code>[1, 2, 4, 8]</code>), and <code>ContinuousScheduler</code> (chunked prefill + LIFO preemption).</li>
+              </ul>
+              <p><strong>Fixed</strong></p>
+              <ul>
+                <li>ROCm VRAM-resident decode, build &amp; <code>doctor</code> fixes (#88, #90, #92, thanks <code>@mhndayesh</code>, #54): moved ROCm norms, biases, KV cache, and decode scratch onto VRAM (1 H2D + 1 sync + 1 D2H per token), extended live HIP parity to 8 ops, wired <code>backend_engine</code> into <code>MemoryStats</code>/<code>SessionClear</code>/<code>Trim</code>, added Q/K/V/O attention bias, distinguished <code>gfx*</code> GPUs in <code>oktin doctor</code>, and added Windows wheel SDK <code>lib\llvm\bin\llvm-ar.exe</code> lookup.</li>
+                <li>ARM64 / SBC hardening (#98, thanks <code>@kaerka</code>, #95, #97): adaptive daemon startup timeout by storage class (<code>EmmcSd</code> <code>300s</code>), <code>3500 MiB</code> safe-floor threshold in <code>check_load_headroom</code>, real independent 18-op parity oracle + 4 live CPU SIMD vs scalar checks (including ARM64 dotprod Q4), multi-threaded STREAM triad <code>cpu_bw_probe</code>, and <code>cpu_pool_threads</code> in <code>oktin doctor</code>.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="cl-item">
+            <div class="cl-meta">
+              <span class="cl-ver">v0.1.4.1</span>
               <time datetime="2026-12-29">Dec 29, 2026</time>
             </div>
             <div class="cl-body">
@@ -126,7 +145,7 @@
                 <li><code>oktin-edge</code> (#72, thanks <code>@brianluby</code>): fixed nested <code>"usage"</code> parsing across all six <code>done</code> sites, top-level <code>"stream"</code> boolean parsing, and <code>502</code> / SSE <code>api_error</code> handling on truncated/errored IPC streams.</li>
                 <li><code>oktin-edge</code> (#73, #78, thanks <code>@brianluby</code>): added <code>is_loopback_host()</code> DNS-rebind guard in no-auth mode (with strict digit-only port validation for <code>[::1]:port</code>) and capped <code>/v1/embeddings</code> arrays at <code>2048</code> items.</li>
                 <li><code>oktin-hw</code> (#74, thanks <code>@brianluby</code>): used <code>saturating_mul</code> for the <code>u64::MAX</code> unknown-RAM sentinel in <code>governor.rs</code> and <code>lib.rs</code>.</li>
-                <li>Release CI &amp; docs (#67, #68, #70, #78): <code>timeout-minutes: 15</code> + non-blocking <code>macos-latest</code>, aligned <code>actions/labeler@v7</code>, <code>dtolnay/rust-toolchain@1.120</code>, matched <code>upload-artifact@v7</code> + <code>download-artifact@v7</code>, and <code>contrib.rocks</code> ~72h CDN cache note.</li>
+                <li>Release CI &amp; docs (#67, #68, #70, #78): <code>timeout-minutes: 15</code> + non-blocking <code>macos-latest</code>, aligned <code>actions/labeler@v7</code>, <code>dtolnay/rust-toolchain@1.101</code>, matched <code>upload-artifact@v7</code> + <code>download-artifact@v7</code>, and <code>contrib.rocks</code> ~72h CDN cache note.</li>
               </ul>
             </div>
           </li>

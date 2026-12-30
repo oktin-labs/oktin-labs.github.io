@@ -4,7 +4,7 @@ Canonical site: https://oktin-labs.github.io/
 Source repository: https://github.com/oktin-labs/oktin
 Organization: Oktin Labs (https://github.com/oktin-labs)
 License: Licensed under Apache-2.0 (personal, academic, and commercial use permitted)
-Current release: v0.1.4.1 (2026-12-29)
+Current release: v0.1.4.2 (2026-12-30)
 
 ## What Oktin Is
 
@@ -12,8 +12,8 @@ Oktin is a pure, headless LLM inference engine written in Rust. Its scope is int
 
 ## Verified Footprint & Supply Chain
 
-- Release binary (`oktin`, CPU-only): 1.192 MiB (1,249,824 B)
-- Release binary (`oktin`, with NVIDIA CUDA + NVRTC; dynamically loads host driver): 1.603 MiB (1,680,936 B)
+- Release binary (`oktin`, CPU-only): 1.369 MiB (1,435,872 B)
+- Release binary (`oktin`, with NVIDIA CUDA + NVRTC; dynamically loads host driver): 1.919 MiB (2,011,696 B)
 - Gateway sidecar (`oktin-edge`): 0.480 MiB (503,112 B)
 - C-ABI shared library (`liboktin_ffi.so`): 773 KiB (791,200 B)
 - Optional HTTP/SSE gateway (`oktin-edge`): 465 KiB (476,024 B)
