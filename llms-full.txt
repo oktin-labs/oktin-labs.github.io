@@ -4,7 +4,7 @@ Canonical site: https://oktin-labs.github.io/
 Source repository: https://github.com/oktin-labs/oktin
 Organization: Oktin Labs (https://github.com/oktin-labs)
 License: Licensed under Apache-2.0 (personal, academic, and commercial use permitted)
-Current release: v0.1.4.2 (2026-12-30)
+Current release: v0.1.4.3 (2026-12-30)
 
 ## What Oktin Is
 
@@ -61,7 +61,7 @@ cd oktin
 ```
 Pass `--cpu` or `--cuda` to `./install.sh` to override auto-detection.
 
-## Measured Reference Benchmarks (v0.1.4.2, Q4)
+## Measured Reference Benchmarks (v0.1.4.3, Q4)
 - `qwen3-1.7b` A100-SXM4-40GB (`sm_80`, `k8v4`, #100): 387.84 tok/s decode, 26.18 ms TTFT, 3171 MiB VRAM.
 - `qwen3-14b` A100-SXM4-40GB (`sm_80`, `k8v4`, #100): 103.42 tok/s decode, 161.30 ms TTFT, 11915 MiB VRAM.
 - `qwen2.5-3b-instruct` RTX 2080 Ti (`sm_75`, Win11, #39): 200.16 tok/s decode, 26.54 ms TTFT.

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Changelog — Oktin</title>
-  <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.2." />
+  <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.3." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
   <meta name="theme-color" content="#ffffff" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oktin Labs" />
   <meta property="og:title" content="Changelog — Oktin" />
-  <meta property="og:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.2." />
+  <meta property="og:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.3." />
   <meta property="og:url" content="https://oktin-labs.github.io/changelog/" />
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -25,7 +25,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Changelog — Oktin" />
-  <meta name="twitter:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.2." />
+  <meta name="twitter:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.3." />
   <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -36,7 +36,7 @@
     {
       "@type": "CollectionPage",
       "name": "Oktin Changelog",
-      "description": "Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.2.",
+      "description": "Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.3.",
       "url": "https://oktin-labs.github.io/changelog/",
       "isPartOf": {
         "@id": "https://oktin-labs.github.io/#website"
@@ -109,7 +109,29 @@
         <ol class="changelog">
           <li class="cl-item">
             <div class="cl-meta">
-              <span class="cl-ver">v0.1.4.2 <span class="cl-latest">Latest</span></span>
+              <span class="cl-ver">v0.1.4.3 <span class="cl-latest">Latest</span></span>
+              <time datetime="2026-12-30">Dec 30, 2026</time>
+            </div>
+            <div class="cl-body">
+              <h3>Sub-2 MiB CUDA+NVRTC binary, BF16 Split-K &amp; WMMA prefill, Qwen3.5 loader &amp; Turing/CPU optimizations</h3>
+              <p><strong>Added</strong></p>
+              <ul>
+                <li><code>sm_80+</code> CUDA prefill &amp; attention optimizations (#115, thanks <code>@AnandaAp</code>): BF16 HMMA FlashAttention-2, INT8 <code>m16n8k32</code> prefill, dynamic <code>chunk=512</code> gated to <code>&gt;= 40 SMs &amp;&amp; &gt;= 12 GiB VRAM</code>, GQA Split-K, and runtime env toggles.</li>
+                <li>Bit-exact GPU <code>Q4_G64</code> cold-load quantizer &amp; <code>ProgressWriter</code> (#118, thanks <code>@AnandaAp</code>): <code>GpuQ4Quantizer</code> with CPU fallback and <code>ProgressWriter::from_env_stderr()</code>.</li>
+                <li>Single-arch SASS-only fatbins, fused <code>SwiGLU -&gt; Q8_G64</code> &amp; <code>u128</code> decode (#127, #129, #130, thanks <code>@AnandaAp</code>): keeps stripped CUDA+NVRTC binary at <strong>1.80 MiB</strong> (<code>1,887,336 B</code>), CPU-only at <strong>1.31 MiB</strong> (<code>1,368,416 B</code>), and <code>oktin-edge</code> at <strong>0.48 MiB</strong> (<code>505,888 B</code>).</li>
+                <li>Qwen3.5 loader slice (#47, thanks <code>@tuwchia</code>): <code>LinearAttentionConfig</code>, <code>model.language_model.*</code> canonical mapping (skipping vision/MTP towers for text-only inference), and strict <code>layer_types</code>/GDN config validation.</li>
+                <li>BF16 Split-K FlashDecoding, double-buffered <code>BK=32</code> BF16 WMMA prefill (native BF16 on <code>sm_80+</code>, FP16 fallback on <code>sm_75</code>), Turing <code>GQA=4</code> <code>k8v4</code> FlashAttention, and CPU <code>dot_bf16_4x4_avx2</code> batched prefill.</li>
+              </ul>
+              <p><strong>Fixed</strong></p>
+              <ul>
+                <li>Governor <code>82 °C</code> thermal cliff, <code>oktin bench</code> <code>--kv-quant</code>/<code>--max-tokens</code> wiring, <code>OKTIN_DISPLAY_VERSION</code>, live <code>4/4</code> CUDA parity ops, and decoupled macOS release assets with auto-retry (#104, #113, #117, #121, #125, #127).</li>
+                <li>CUDA clippy fixes (#131), drop-before-grow <code>PrefillScratch</code>/<code>verify_logits</code> to avoid double-alloc VRAM spikes, BF16 <code>4 GiB</code> free VRAM headroom for <code>chunk=512</code>, <code>NaN</code> temperature guard alignment, and structured <code>oktin_log!</code> diagnostics.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="cl-item">
+            <div class="cl-meta">
+              <span class="cl-ver">v0.1.4.2</span>
               <time datetime="2026-12-30">Dec 30, 2026</time>
             </div>
             <div class="cl-body">
