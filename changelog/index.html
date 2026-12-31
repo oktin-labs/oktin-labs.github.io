@@ -7,7 +7,7 @@
   <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.4." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#faf8f5" />
   <link rel="canonical" href="https://oktin-labs.github.io/changelog/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/favicon.png" />
@@ -76,6 +76,7 @@
         <li><a href="/docs/">Docs</a></li>
         <li><a href="/backends/">Backends</a></li>
         <li><a href="/changelog/" aria-current="page">Changelog</a></li>
+        <li><a href="/faq/">FAQ</a></li>
       </ul>
       <div class="nav-right">
         <a class="stars-pill" href="https://github.com/oktin-labs/oktin" aria-label="Star Oktin on GitHub">
@@ -91,7 +92,7 @@
     </div>
   </header>
   <main id="main">
-    <div class="page-header">
+    <div class="sp-header">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Changelog</span></nav>
         <h1>Changelog</h1>
@@ -101,13 +102,13 @@
 
     <section class="section">
       <div class="container">
-        <ol class="changelog">
-          <li class="cl-item">
-            <div class="cl-meta">
+        <ol class="sp-cl-list">
+          <li class="sp-cl-item">
+            <div class="sp-cl-meta">
               <span class="cl-ver">v0.1.4.4 <span class="cl-latest">Latest</span></span>
               <time datetime="2026-12-31">Dec 31, 2026</time>
             </div>
-            <div class="cl-body">
+            <div class="sp-cl-body">
               <h3>Vulkan <code>DEVICE_LOCAL</code> staging, dedicated compute queue, live parity &amp; <code>doctor</code> JSON fixes</h3>
               <p><strong>Added</strong></p>
               <ul>
@@ -121,12 +122,12 @@
               </ul>
             </div>
           </li>
-          <li class="cl-item">
-            <div class="cl-meta">
+          <li class="sp-cl-item">
+            <div class="sp-cl-meta">
               <span class="cl-ver">v0.1.4.3</span>
               <time datetime="2026-12-31">Dec 31, 2026</time>
             </div>
-            <div class="cl-body">
+            <div class="sp-cl-body">
               <h3>Sub-2 MiB CUDA+NVRTC binary, BF16 Split-K &amp; WMMA prefill, Qwen3.5 loader &amp; Turing/CPU optimizations</h3>
               <p><strong>Added</strong></p>
               <ul>
@@ -143,12 +144,12 @@
               </ul>
             </div>
           </li>
-          <li class="cl-item">
-            <div class="cl-meta">
+          <li class="sp-cl-item">
+            <div class="sp-cl-meta">
               <span class="cl-ver">v0.1.4.2</span>
               <time datetime="2026-12-30">Dec 30, 2026</time>
             </div>
-            <div class="cl-body">
+            <div class="sp-cl-body">
               <h3>CUDA/CPU hardening, GPU Gumbel-Max sampling, ROCm VRAM-resident decode &amp; ARM64/SBC fixes</h3>
               <p><strong>Added</strong></p>
               <ul>
@@ -162,12 +163,12 @@
               </ul>
             </div>
           </li>
-          <li class="cl-item">
-            <div class="cl-meta">
+          <li class="sp-cl-item">
+            <div class="sp-cl-meta">
               <span class="cl-ver">v0.1.4.1</span>
               <time datetime="2026-12-29">Dec 29, 2026</time>
             </div>
-            <div class="cl-body">
+            <div class="sp-cl-body">
               <h3>ROCm daemon dispatch, edge security fixes &amp; CI hardening</h3>
               <p><strong>Added</strong></p>
               <ul>
@@ -185,12 +186,12 @@
               </ul>
             </div>
           </li>
-          <li class="cl-item">
-            <div class="cl-meta">
+          <li class="sp-cl-item">
+            <div class="sp-cl-meta">
               <span class="cl-ver">v0.1.4</span>
               <time datetime="2026-12-28">Dec 28, 2026</time>
             </div>
-            <div class="cl-body">
+            <div class="sp-cl-body">
               <h3>Multimodal, Gated DeltaNet, TurboQuant, edge parity &amp; Apache-2.0</h3>
               <p><strong>Added</strong></p>
               <ul>
@@ -209,12 +210,12 @@
               </ul>
             </div>
           </li>
-          <li class="cl-item">
-            <div class="cl-meta">
+          <li class="sp-cl-item">
+            <div class="sp-cl-meta">
               <span class="cl-ver">v0.1.3</span>
               <time datetime="2026-12-26">Dec 26, 2026</time>
             </div>
-            <div class="cl-body">
+            <div class="sp-cl-body">
               <h3>Mini-LLM-BLAS CUDA prefill, thermal governor, ZDR &amp; supply-chain hardening</h3>
               <p><strong>Added</strong></p>
               <ul>
@@ -234,12 +235,12 @@
               </ul>
             </div>
           </li>
-          <li class="cl-item">
-            <div class="cl-meta">
+          <li class="sp-cl-item">
+            <div class="sp-cl-meta">
               <span class="cl-ver">v0.1.2</span>
               <time datetime="2026-12-25">Dec 25, 2026</time>
             </div>
-            <div class="cl-body">
+            <div class="sp-cl-body">
               <h3>Pure headless engine, smaller binaries, and embedder text API</h3>
               <ul>
                 <li>Removed all UI/chat bloat; upgraded to Rust Edition 2024 with <code>lto = "fat"</code> and <code>panic = "abort"</code> (<strong>1.13 MiB</strong> CPU / <strong>1.50 MiB</strong> CUDA).</li>
@@ -250,12 +251,12 @@
               </ul>
             </div>
           </li>
-          <li class="cl-item">
-            <div class="cl-meta">
+          <li class="sp-cl-item">
+            <div class="sp-cl-meta">
               <span class="cl-ver">v0.1.1</span>
               <time datetime="2026-12-22">Dec 22, 2026</time>
             </div>
-            <div class="cl-body">
+            <div class="sp-cl-body">
               <h3>Cross-OS detection, quantization ladder, and Anthropic bridge</h3>
               <ul>
                 <li>Added cross-platform RAM and accelerator auto-detection across Linux, Windows, and macOS.</li>
@@ -264,12 +265,12 @@
               </ul>
             </div>
           </li>
-          <li class="cl-item">
-            <div class="cl-meta">
+          <li class="sp-cl-item">
+            <div class="sp-cl-meta">
               <span class="cl-ver">v0.1.0</span>
               <time datetime="2026-12-21">Dec 21, 2026</time>
             </div>
-            <div class="cl-body">
+            <div class="sp-cl-body">
               <h3>Initial release</h3>
               <ul>
                 <li>Direct SafeTensors and <code>.oktin</code> loading, optional CUDA kernels, compressed KV caching, Elastic Governor, and 5-target CI matrix.</li>

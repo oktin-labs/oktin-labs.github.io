@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hardware & Backends — Oktin</title>
-  <meta name="description" content="Honest backend validation status for CPU SIMD, NVIDIA CUDA, Vulkan 1.3, AMD ROCm/HIP, and Apple Metal in Oktin." />
+  <title>Hardware &amp; Backends — Oktin</title>
+  <meta name="description" content="Honest backend validation status and measured hardware benchmarks for CPU SIMD, NVIDIA CUDA, AMD ROCm/HIP, Vulkan 1.3, and Apple Metal in Oktin." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#faf8f5" />
   <link rel="canonical" href="https://oktin-labs.github.io/backends/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/favicon.png" />
@@ -15,17 +15,17 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oktin Labs" />
-  <meta property="og:title" content="Hardware & Backends — Oktin" />
-  <meta property="og:description" content="Honest backend validation status for CPU SIMD, NVIDIA CUDA, Vulkan 1.3, AMD ROCm/HIP, and Apple Metal in Oktin." />
+  <meta property="og:title" content="Hardware &amp; Backends — Oktin" />
+  <meta property="og:description" content="Honest backend validation status and measured hardware benchmarks for CPU SIMD, NVIDIA CUDA, AMD ROCm/HIP, Vulkan 1.3, and Apple Metal in Oktin." />
   <meta property="og:url" content="https://oktin-labs.github.io/backends/" />
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Oktin — Headless LLM inference engine in Rust" />
+  <meta property="og:image:alt" content="Oktin — Tiny pure-Rust local LLM engine" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Hardware & Backends — Oktin" />
-  <meta name="twitter:description" content="Honest backend validation status for CPU SIMD, NVIDIA CUDA, Vulkan 1.3, AMD ROCm/HIP, and Apple Metal in Oktin." />
+  <meta name="twitter:title" content="Hardware &amp; Backends — Oktin" />
+  <meta name="twitter:description" content="Honest backend validation status and measured hardware benchmarks for CPU SIMD, NVIDIA CUDA, AMD ROCm/HIP, Vulkan 1.3, and Apple Metal in Oktin." />
   <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -36,7 +36,7 @@
     {
       "@type": "TechArticle",
       "headline": "Oktin Hardware Compatibility & Backend Validation Status",
-      "description": "Honest validation status for CPU SIMD, NVIDIA CUDA, Vulkan 1.3, AMD ROCm/HIP, and Apple Metal backends in Oktin, plus quantization and KV cache formats.",
+      "description": "Honest validation status for CPU SIMD, NVIDIA CUDA, AMD ROCm/HIP, Vulkan 1.3, and Apple Metal backends in Oktin, plus measured reference benchmarks.",
       "url": "https://oktin-labs.github.io/backends/",
       "author": {
         "@type": "Organization",
@@ -47,18 +47,8 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://oktin-labs.github.io/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Backends",
-          "item": "https://oktin-labs.github.io/backends/"
-        }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oktin-labs.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Backends", "item": "https://oktin-labs.github.io/backends/" }
       ]
     }
   ]
@@ -67,6 +57,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="/" aria-label="Oktin home">
@@ -78,6 +69,7 @@
         <li><a href="/docs/">Docs</a></li>
         <li><a href="/backends/" aria-current="page">Backends</a></li>
         <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/faq/">FAQ</a></li>
       </ul>
       <div class="nav-right">
         <a class="stars-pill" href="https://github.com/oktin-labs/oktin" aria-label="Star Oktin on GitHub">
@@ -92,84 +84,185 @@
       </div>
     </div>
   </header>
+
   <main id="main">
-    <div class="page-header">
+    <div class="sp-header">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Backends</span></nav>
         <h1>Hardware &amp; Backends</h1>
-        <p>We clearly separate implemented and compiled backends from those validated on real physical hardware.</p>
+        <p>Honest status distinguishing compiled/parity-tested backends from those validated on real physical hardware.</p>
       </div>
     </div>
 
     <section class="section">
       <div class="container">
-        <div class="status-card">
-          <div class="status-row head">
-            <span>Backend</span>
-            <span>Status</span>
-            <span>Details</span>
-          </div>
-          <div class="status-row">
-            <strong>CPU (SIMD + scalar)</strong>
-            <span class="status-pill"><span class="dot dot-ok" aria-hidden="true"></span>Hardware-validated</span>
-            <span class="status-note">Verified on x86_64 AVX-512/AVX2; CI-compiled for ARM64 with runtime NEON/dotprod dispatch, awaiting physical ARM64 receipt.</span>
-          </div>
-          <div class="status-row">
-            <strong>NVIDIA CUDA</strong>
-            <span class="status-pill"><span class="dot dot-ok" aria-hidden="true"></span>Hardware-validated</span>
-            <span class="status-note">Native CUDA kernels with Mini-LLM-BLAS Q4 DP4A/BF16 prefill, <code>cudaDeviceScheduleBlockingSync</code> thermal fix, and NVRTC probe. Verified on RTX 3050 Laptop GPU (4 GiB).</span>
-          </div>
-          <div class="status-row">
-            <strong>Vulkan 1.3</strong>
-            <span class="status-pill"><span class="dot dot-info" aria-hidden="true"></span>Parity tested</span>
-            <span class="status-note">18/18 FP64-free SPIR-V shaders validated with <code>glslangValidator</code> and live parity tested; awaiting community hardware receipts.</span>
-          </div>
-          <div class="status-row">
-            <strong>AMD ROCm / HIP</strong>
-            <span class="status-pill"><span class="dot dot-info" aria-hidden="true"></span>Partial receipt</span>
-            <span class="status-note">Daemon <code>Q4_G64</code> ROCm dispatch (<code>rocm_loader.rs</code>), real AMD GPU banner detection, and 6-kernel live HIP <code>oktin parity --all-backends</code> are wired (#65). Dual-GPU HIP detection verified on R9700 + RX 7800 XT (#49) and raw HIP kernels on RX 9070 XT <code>gfx1201</code> (#53); live end-to-end daemon hardware verification pending in #54.</span>
-          </div>
-          <div class="status-row">
-            <strong>Apple Metal</strong>
-            <span class="status-pill"><span class="dot dot-warn" aria-hidden="true"></span>Awaiting hardware</span>
-            <span class="status-note">Implemented, CI-compiled on macOS Apple Silicon, and Parity Oracle tested.</span>
-          </div>
+        <div class="section-head">
+          <span class="sp-kicker">Validation Matrix</span>
+          <h2>Backend status (<code>v0.1.4.4</code>)</h2>
         </div>
 
-        <p class="small-note">
-          Have AMD, Intel, ARM64, or Apple Silicon hardware? Run <code>./scripts/verify_hardware.sh</code> (or <code>oktin doctor --reprobe --json</code> and <code>oktin parity --all-backends</code>) and submit your sanitized report via a
+        <div class="sp-table-wrap">
+          <table class="sp-table">
+            <thead>
+              <tr>
+                <th>Backend</th>
+                <th>Crate</th>
+                <th>Status</th>
+                <th>Validated hardware &amp; notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CPU (SIMD)</strong></td>
+                <td><code>oktin-core</code></td>
+                <td><span class="status-pill"><span class="dot dot-ok" aria-hidden="true"></span>Hardware-validated</span></td>
+                <td><code>x86_64</code> AVX2/AVX-512 (including <code>dot_bf16_4x4_avx2</code>) + <code>ARM64</code> NEON/dotprod (Radxa Dragon Q8B #95, Cubie A5E #97).</td>
+              </tr>
+              <tr>
+                <td><strong>NVIDIA CUDA</strong></td>
+                <td><code>oktin-cuda</code></td>
+                <td><span class="status-pill"><span class="dot dot-ok" aria-hidden="true"></span>Hardware-validated</span></td>
+                <td><code>A100 sm_80</code>, <code>L4 sm_89</code>, <code>T4 sm_75</code>, <code>RTX 2080 Ti sm_75</code>, <code>RTX 3050 sm_86</code>, <code>MX130 sm_50</code> (#39, #100). Mini-LLM-BLAS Q4/BF16 WMMA, Split-K, zero <code>cuBLAS</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>AMD ROCm / HIP</strong></td>
+                <td><code>oktin-rocm</code></td>
+                <td><span class="status-pill"><span class="dot dot-ok" aria-hidden="true"></span>Hardware-validated</span></td>
+                <td><code>RX 9070 XT gfx1201</code> (WSL2 ROCm 7.2.3: <strong>117.22 tok/s</strong>, VRAM-resident decode, 8/8 live HIP parity, #54).</td>
+              </tr>
+              <tr>
+                <td><strong>Vulkan 1.3</strong></td>
+                <td><code>oktin-vulkan</code></td>
+                <td><span class="status-pill"><span class="dot dot-info" aria-hidden="true"></span>Shader/compute-validated</span></td>
+                <td><code>Intel Arc A750</code> (18/18 SPIR-V + <code>VK_LAYER_KHRONOS_validation</code> 0 errors), <code>DEVICE_LOCAL</code> staging, dedicated <code>COMPUTE</code> queue, live parity wired. Daemon dispatch next.</td>
+              </tr>
+              <tr>
+                <td><strong>Apple Metal</strong></td>
+                <td><code>oktin-metal</code></td>
+                <td><span class="status-pill"><span class="dot dot-warn" aria-hidden="true"></span>Awaiting hardware</span></td>
+                <td>Implemented, CI-compiled on macOS Apple Silicon, and Parity Oracle tested.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="sp-note">
+          Have AMD, Intel Arc, ARM64, or Apple Silicon hardware? Run <code>./scripts/verify_hardware.sh</code> and share your sanitized receipt via a
           <a href="https://github.com/oktin-labs/oktin/issues/new?template=benchmark_receipt.yml">Benchmark Receipt</a> or
           <a href="https://github.com/oktin-labs/oktin/issues/new?template=hardware_report.yml">Hardware Report</a>.
         </p>
+      </div>
+    </section>
 
-        <div class="arch-card" style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
-          <h3>Measured Reference Benchmarks (<code>v0.1.4.4</code>, Q4)</h3>
-          <p style="color: var(--text-muted); margin: 0 0 0.75rem; font-size: 0.94rem;">All numbers below are from real hardware on Oktin <code>v0.1.4.4</code> with <code>cudaDeviceScheduleBlockingSync</code>, Elastic Governor, and fused GPU Gumbel-Max sampling:</p>
-          <ul>
-            <li><strong><code>qwen3-1.7b</code> (<code>A100-SXM4-40GB</code>, <code>sm_80</code>, <code>k8v4</code>, #100):</strong> <code>26.18 ms</code> TTFT, <strong>387.84 tok/s</strong> decode, <code>3,171 MiB</code> VRAM.</li>
-            <li><strong><code>qwen3-14b</code> (<code>A100-SXM4-40GB</code>, <code>sm_80</code>, <code>k8v4</code>, #100):</strong> <code>161.30 ms</code> TTFT, <strong>103.42 tok/s</strong> decode, <code>11,915 MiB</code> VRAM.</li>
-            <li><strong><code>qwen2.5-3b-instruct</code> (<code>RTX 2080 Ti</code>, <code>sm_75</code>, Win11, #39):</strong> <code>26.54 ms</code> TTFT, <strong>200.16 tok/s</strong> decode.</li>
-            <li><strong><code>qwen3-1.7b</code> (<code>RTX 3050 Laptop</code>, <code>sm_86</code>, 4 GiB):</strong> <code>53.28 ms</code> TTFT, <strong>159.93 tok/s</strong> decode, <code>497 MiB</code> peak RSS, <code>1,117 MiB</code> VRAM.</li>
-            <li><strong><code>qwen3-4b</code> (<code>Tesla T4</code>, <code>sm_75</code>, 15 GiB, Colab 8vCPU):</strong> <code>39.3 ms</code> TTFT, <strong>90.71 tok/s</strong> decode, <code>425 MiB</code> RSS / <code>2,701 MiB</code> VRAM.</li>
-            <li><strong><code>qwen2.5-0.5b-instruct</code> (<code>RX 9070 XT</code>, <code>gfx1201</code>, WSL2 ROCm, #54):</strong> <code>71.10 ms</code> TTFT, <strong>117.22 tok/s</strong> decode, <code>2,141 MiB</code> RSS / <code>313 MiB</code> VRAM.</li>
-            <li><strong><code>qwen2.5-1.5b-instruct</code> (<code>Radxa Dragon Q8B</code>, ARM64 CPU, #95):</strong> <code>509.68 ms</code> TTFT, <strong>24.39 tok/s</strong> decode, <code>894 MiB</code> RSS.</li>
-            <li><strong><code>qwen2.5-1.5b-instruct</code> (<code>Radxa Cubie A5E</code>, ARM64 <code>A55</code>, #97):</strong> <code>4,646 ms</code> TTFT, <strong>4.04 tok/s</strong> decode, <code>840 MiB</code> RSS.</li>
-          </ul>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="sp-kicker">Measured Receipts</span>
+          <h2>Reference benchmarks (Q4)</h2>
+          <p>Real measurements on Oktin <code>v0.1.4.4</code> — zero synthetic estimates or extrapolated numbers.</p>
         </div>
 
-        <div class="arch-grid">
-          <div class="arch-card">
+        <div class="sp-table-wrap">
+          <table class="sp-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Hardware / Backend</th>
+                <th class="num">Load</th>
+                <th class="num">TTFT</th>
+                <th class="num">Decode</th>
+                <th class="num">RSS / VRAM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>qwen3-1.7b</code></td>
+                <td><code>A100-SXM4-40GB</code> (<code>sm_80</code>, <code>k8v4</code>, #100)</td>
+                <td class="num">&mdash;</td>
+                <td class="num">26.18 ms</td>
+                <td class="num"><strong>387.84 tok/s</strong></td>
+                <td class="num">3,171 MiB VRAM</td>
+              </tr>
+              <tr>
+                <td><code>qwen3-14b</code></td>
+                <td><code>A100-SXM4-40GB</code> (<code>sm_80</code>, <code>k8v4</code>, #100)</td>
+                <td class="num">&mdash;</td>
+                <td class="num">161.30 ms</td>
+                <td class="num"><strong>103.42 tok/s</strong></td>
+                <td class="num">11,915 MiB VRAM</td>
+              </tr>
+              <tr>
+                <td><code>qwen2.5-3b-instruct</code></td>
+                <td><code>RTX 2080 Ti</code> (<code>sm_75</code>, Win11, #39)</td>
+                <td class="num">&mdash;</td>
+                <td class="num">26.54 ms</td>
+                <td class="num"><strong>200.16 tok/s</strong></td>
+                <td class="num">&mdash;</td>
+              </tr>
+              <tr>
+                <td><code>qwen3-1.7b</code></td>
+                <td><code>RTX 3050 Laptop</code> (<code>sm_86</code>, 4 GiB)</td>
+                <td class="num">380.75 ms</td>
+                <td class="num">53.28 ms</td>
+                <td class="num"><strong>159.93 tok/s</strong></td>
+                <td class="num">497 / 1,117 MiB</td>
+              </tr>
+              <tr>
+                <td><code>qwen3-4b</code></td>
+                <td><code>Tesla T4</code> (<code>sm_75</code>, 15 GiB, Colab 8vCPU)</td>
+                <td class="num">576 ms</td>
+                <td class="num">39.3 ms</td>
+                <td class="num"><strong>90.71 tok/s</strong></td>
+                <td class="num">425 / 2,701 MiB</td>
+              </tr>
+              <tr>
+                <td><code>qwen2.5-0.5b-instruct</code></td>
+                <td><code>RX 9070 XT</code> (<code>gfx1201</code>, WSL2 ROCm, #54)</td>
+                <td class="num">2,914 ms</td>
+                <td class="num">71.10 ms</td>
+                <td class="num"><strong>117.22 tok/s</strong></td>
+                <td class="num">2,141 / 313 MiB</td>
+              </tr>
+              <tr>
+                <td><code>qwen2.5-1.5b-instruct</code></td>
+                <td><code>Radxa Dragon Q8B</code> (ARM64 CPU, #95)</td>
+                <td class="num">5,681 ms</td>
+                <td class="num">509.68 ms</td>
+                <td class="num"><strong>24.39 tok/s</strong></td>
+                <td class="num">894 MiB RSS</td>
+              </tr>
+              <tr>
+                <td><code>qwen2.5-1.5b-instruct</code></td>
+                <td><code>Radxa Cubie A5E</code> (ARM64 <code>A55</code>, #97)</td>
+                <td class="num">112.2 s</td>
+                <td class="num">4,646 ms</td>
+                <td class="num"><strong>4.04 tok/s</strong></td>
+                <td class="num">840 MiB RSS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="sp-grid-2">
+          <article class="sp-cell">
+            <span class="sp-kicker">Correctness</span>
             <h3>18-op Canonical Parity Oracle</h3>
-            <p style="color: var(--text-muted); margin: 0; font-size: 0.94rem;">Every backend implements one shared <code>ComputeBackend</code> trait covering embedding lookup, RMSNorm, RoPE, QKV projection, SwiGLU, attention prefill/decode, KV append, quantization, logits projection, repetition penalty, sampling, and memory sync.</p>
-          </div>
-          <div class="arch-card">
+            <p>Every backend implements one shared <code>ComputeBackend</code> trait covering embedding lookup, RMSNorm, RoPE, QKV projection, SwiGLU, attention prefill/decode, KV append, quantization, logits projection, repetition penalty, sampling, and memory sync.</p>
+          </article>
+          <article class="sp-cell">
+            <span class="sp-kicker">Memory</span>
             <h3>Quantization &amp; KV compression</h3>
-            <p style="color: var(--text-muted); margin: 0; font-size: 0.94rem;">Supports a 2-bit to 8-bit weight ladder and compressed KV cache modes (<code>bf16</code>, <code>q8</code>, <code>k8v4</code>, <code>turbo</code>) that adapt automatically to available RAM and VRAM.</p>
-          </div>
+            <p>Supports a 2-bit to 8-bit weight ladder and compressed KV cache modes (<code>bf16</code>, <code>q8</code>, <code>k8v4</code>, <code>turbo</code>) that adapt automatically to available RAM and VRAM.</p>
+          </article>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">

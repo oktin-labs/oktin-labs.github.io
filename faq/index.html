@@ -7,7 +7,7 @@
   <meta name="description" content="Direct answers about Oktin: Rust runtime + native GPU kernels, SafeTensors loading, Zero Data Retention privacy, GPU support, C-ABI embedding, and Apache-2.0 licensing." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#faf8f5" />
   <link rel="canonical" href="https://oktin-labs.github.io/faq/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/favicon.png" />
@@ -21,7 +21,7 @@
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Oktin — Headless LLM inference engine in Rust" />
+  <meta property="og:image:alt" content="Oktin — Tiny pure-Rust local LLM engine" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="FAQ — Oktin" />
@@ -74,7 +74,7 @@
           "name": "Which CPUs and GPUs are supported?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CPU (x86_64 AVX-512, AVX2, scalar) and NVIDIA CUDA are implemented, tested, and verified on real hardware. Vulkan 1.3 shaders are validated and live parity tested. AMD ROCm/HIP and Apple Metal are implemented, compiled, and parity tested while awaiting broader physical hardware runs."
+            "text": "CPU (x86_64 AVX2/AVX-512 and ARM64 NEON/dotprod), NVIDIA CUDA (A100, L4, T4, RTX 2080 Ti, RTX 3050, MX130), and AMD ROCm/HIP (RX 9070 XT) are validated on real hardware. Vulkan 1.3 is shader/compute-validated on Intel Arc A750 with DEVICE_LOCAL staging and live parity. Apple Metal is CI-compiled and parity tested awaiting physical Apple Silicon receipts."
           }
         },
         {
@@ -98,7 +98,7 @@
           "name": "Is Oktin compatible with OpenAI and Anthropic API clients?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The optional oktin-edge loopback gateway exposes POST /v1/chat/completions (OpenAI) and POST /v1/messages plus /v1/messages/count_tokens (Anthropic), with health and localhost-only metrics endpoints."
+            "text": "Yes. The optional oktin-edge loopback gateway exposes /v1/chat/completions, /v1/completions, /v1/responses, /v1/messages, /v1/embeddings, /v1/rerank, /v1/classify, and /v1/audio/transcriptions."
           }
         },
         {
@@ -106,7 +106,7 @@
           "name": "How do I verify performance on my own hardware?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Inference performance depends on your CPU, GPU memory bandwidth, quantization format, thermals, and workload. We publish measured RTX 3050 Laptop GPU reference numbers on the Backends page, and you can run ./scripts/verify_hardware.sh or oktin doctor --reprobe --json, oktin parity --all-backends, and oktin zdr --check --json on your own machine."
+            "text": "Run ./scripts/verify_hardware.sh or oktin doctor --reprobe --json, oktin parity --all-backends, and oktin bench --model <name> --device cpu|cuda|hybrid on your own machine."
           }
         },
         {
@@ -114,7 +114,7 @@
           "name": "How can I contribute hardware test results or ask questions?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Post questions and ideas in GitHub Discussions (https://github.com/oktin-labs/oktin/discussions), or submit real-hardware verification output using the Hardware Report issue template on GitHub."
+            "text": "Post questions in GitHub Discussions (https://github.com/oktin-labs/oktin/discussions), or submit real-hardware receipts using the Benchmark Receipt issue template on GitHub."
           }
         }
       ]
@@ -122,18 +122,8 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://oktin-labs.github.io/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "FAQ",
-          "item": "https://oktin-labs.github.io/faq/"
-        }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oktin-labs.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://oktin-labs.github.io/faq/" }
       ]
     }
   ]
@@ -142,6 +132,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="/" aria-label="Oktin home">
@@ -153,6 +144,7 @@
         <li><a href="/docs/">Docs</a></li>
         <li><a href="/backends/">Backends</a></li>
         <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/faq/" aria-current="page">FAQ</a></li>
       </ul>
       <div class="nav-right">
         <a class="stars-pill" href="https://github.com/oktin-labs/oktin" aria-label="Star Oktin on GitHub">
@@ -167,8 +159,9 @@
       </div>
     </div>
   </header>
+
   <main id="main">
-    <div class="page-header">
+    <div class="sp-header">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>FAQ</span></nav>
         <h1>Frequently Asked Questions</h1>
@@ -178,51 +171,62 @@
 
     <section class="section">
       <div class="container">
-        <div class="faq">
-          <details>
-            <summary>What is Oktin?</summary>
-            <p>Oktin is a pure, headless LLM inference engine written in Rust. It focuses on one job: load a model and generate text, without bundling a chat UI, Python runtime, Docker image, or agent framework.</p>
-          </details>
-          <details>
-            <summary>Does Oktin need Python or Docker?</summary>
-            <p>No. Oktin compiles to a single standalone binary (1.31 MiB for CPU-only or 1.80 MiB with NVIDIA CUDA and NVRTC, which dynamically loads your host driver) and reads standard decoder-only Hugging Face SafeTensors files directly (excluding AWQ/GPTQ, PEFT adapters, and custom auto_map code).</p>
-          </details>
-          <details>
-            <summary>Do I need to convert models before running them?</summary>
-            <p>No. Oktin memory-maps standard decoder-only SafeTensors files directly (Llama, Qwen2/2.5, Mistral, Gemma-style) with path-traversal protection and a 100 MiB header cap. Pre-quantized packed checkpoints (AWQ/GPTQ), PEFT adapters, vision/diffusion models, and custom auto_map Python code are outside scope. An optional .oktin cache file can speed up restarts with integrity checking (--verify-cache).</p>
-          </details>
-          <details>
-            <summary>Are my prompts or replies saved anywhere?</summary>
-            <p>No. Oktin defaults to strict Zero Data Retention mode: no KV disk spill, no run logs, no cross-request prefix cache reuse, and volatile zeroing of host buffers. IPC uses a private $XDG_RUNTIME_DIR/oktin/oktin.sock (0700 dir / 0600 socket) with symlink/UID checks and no open TCP ports by default.</p>
-          </details>
-          <details>
-            <summary>Which CPUs and GPUs are supported?</summary>
-            <p>CPU (x86_64 AVX-512, AVX2, scalar) and NVIDIA CUDA are implemented, tested, and verified on real hardware. Vulkan 1.3 shaders are validated and live parity tested. AMD ROCm/HIP and Apple Metal are implemented, compiled, and parity tested while awaiting broader physical hardware runs.</p>
-          </details>
-          <details>
-            <summary>Can I use Oktin in a commercial product?</summary>
-            <p>Yes. Oktin is licensed under Apache-2.0, so you can use, modify, embed, and distribute it in personal, academic, or commercial software without copyleft obligations.</p>
-          </details>
-          <details>
-            <summary>Which programming languages can call Oktin?</summary>
-            <p>You can use Oktin directly from Rust (oktin-engine), from Python, Go, Node, Bun, Swift, Zig, or C# via the 8-symbol C-ABI (oktin-ffi and include/oktin.h), or from any language over HTTP/SSE via oktin-edge.</p>
-          </details>
-          <details>
-            <summary>Is Oktin compatible with OpenAI and Anthropic API clients?</summary>
-            <p>Yes. The optional oktin-edge loopback gateway exposes POST /v1/chat/completions (OpenAI) and POST /v1/messages plus /v1/messages/count_tokens (Anthropic), with health and localhost-only metrics endpoints.</p>
-          </details>
-          <details>
-            <summary>How do I verify performance on my own hardware?</summary>
-            <p>Inference performance depends on your CPU, GPU memory bandwidth, quantization format, thermals, and workload. We publish measured RTX 3050 Laptop GPU reference numbers on the Backends page, and you can run ./scripts/verify_hardware.sh or oktin doctor --reprobe --json, oktin parity --all-backends, and oktin zdr --check --json on your own machine.</p>
-          </details>
-          <details>
-            <summary>How can I contribute hardware test results or ask questions?</summary>
-            <p>Post questions and ideas in GitHub Discussions (https://github.com/oktin-labs/oktin/discussions), or submit real-hardware verification output using the Hardware Report issue template on GitHub.</p>
-          </details>
+        <div class="sp-grid-2">
+          <article class="sp-cell">
+            <span class="sp-kicker">Basics</span>
+            <h3>What is Oktin?</h3>
+            <p>A pure, headless LLM inference engine written in Rust. It focuses on one job: load a model and generate text — without bundling a chat UI, Python runtime, Docker image, or agent framework.</p>
+          </article>
+          <article class="sp-cell">
+            <span class="sp-kicker">Basics</span>
+            <h3>Does Oktin need Python or Docker?</h3>
+            <p>No. Oktin compiles to a single standalone binary (<strong>1.31 MiB</strong> CPU-only or <strong>1.80 MiB</strong> CUDA+NVRTC, dynamically loading your host driver) and reads standard Hugging Face <code>SafeTensors</code> directly.</p>
+          </article>
+          <article class="sp-cell">
+            <span class="sp-kicker">Models</span>
+            <h3>Do I need to convert models first?</h3>
+            <p>No. Oktin memory-maps standard decoder-only <code>SafeTensors</code> directly with path-traversal protection and a 100 MiB header cap. Excludes pre-quantized <code>AWQ</code>/<code>GPTQ</code>, <code>PEFT</code> adapters, and custom <code>auto_map</code> Python code.</p>
+          </article>
+          <article class="sp-cell">
+            <span class="sp-kicker">Privacy</span>
+            <h3>Are my prompts or replies saved anywhere?</h3>
+            <p>No. Default <code>strict</code> Zero Data Retention mode blocks disk KV spill, prompt logs, and cross-request prefix reuse, with volatile zeroing and a private <code>0700</code>/<code>0600</code> XDG socket.</p>
+          </article>
+          <article class="sp-cell">
+            <span class="sp-kicker">Hardware</span>
+            <h3>Which CPUs and GPUs are supported?</h3>
+            <p><strong>CPU</strong> (<code>x86_64</code> AVX2/AVX-512, <code>ARM64</code> NEON/dotprod), <strong>NVIDIA CUDA</strong> (A100, L4, T4, RTX 2080 Ti, RTX 3050, MX130), and <strong>AMD ROCm/HIP</strong> (RX 9070 XT) are hardware-validated. <strong>Vulkan 1.3</strong> is shader/compute-validated on Intel Arc A750 with <code>DEVICE_LOCAL</code> staging and live parity. <strong>Apple Metal</strong> is CI-compiled awaiting physical receipts.</p>
+          </article>
+          <article class="sp-cell">
+            <span class="sp-kicker">Licensing</span>
+            <h3>Can I use Oktin in a commercial product?</h3>
+            <p>Yes. Oktin is licensed under <code>Apache-2.0</code>, so you can use, modify, embed, and distribute it freely in personal, academic, or commercial software.</p>
+          </article>
+          <article class="sp-cell">
+            <span class="sp-kicker">Embedding</span>
+            <h3>Which languages can call Oktin?</h3>
+            <p>Call Oktin directly from Rust (<code>oktin-engine</code>), from Python, Go, Node, Bun, Swift, Zig, or C# via the 8-symbol C-ABI (<code>oktin-ffi</code> + <code>include/oktin.h</code>), or from any language over HTTP/SSE via <code>oktin-edge</code>.</p>
+          </article>
+          <article class="sp-cell">
+            <span class="sp-kicker">APIs</span>
+            <h3>Does it work with OpenAI / Anthropic clients?</h3>
+            <p>Yes. The optional <code>0.48 MiB</code> <code>oktin-edge</code> loopback gateway exposes <code>/v1/chat/completions</code>, <code>/v1/completions</code>, <code>/v1/responses</code>, <code>/v1/messages</code>, <code>/v1/embeddings</code>, <code>/v1/rerank</code>, <code>/v1/classify</code>, and <code>/v1/audio/transcriptions</code>.</p>
+          </article>
+          <article class="sp-cell">
+            <span class="sp-kicker">Benchmarks</span>
+            <h3>How do I test speed on my own machine?</h3>
+            <p>Run <code>./scripts/verify_hardware.sh</code>, or run <code>oktin doctor --reprobe --json</code>, <code>oktin parity --all-backends</code>, and <code>oktin bench --model &lt;name&gt; --device cpu|cuda|hybrid</code>.</p>
+          </article>
+          <article class="sp-cell">
+            <span class="sp-kicker">Community</span>
+            <h3>Where can I share receipts or ask questions?</h3>
+            <p>Post questions in <a href="https://github.com/oktin-labs/oktin/discussions">GitHub Discussions</a>, or submit real-hardware receipts using the <a href="https://github.com/oktin-labs/oktin/issues/new?template=benchmark_receipt.yml">Benchmark Receipt</a> template.</p>
+          </article>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
