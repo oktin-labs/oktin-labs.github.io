@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Changelog — Oktin</title>
-  <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.4." />
+  <meta name="description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.5." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Oktin Labs" />
   <meta name="theme-color" content="#faf8f5" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oktin Labs" />
   <meta property="og:title" content="Changelog — Oktin" />
-  <meta property="og:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.4." />
+  <meta property="og:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.5." />
   <meta property="og:url" content="https://oktin-labs.github.io/changelog/" />
   <meta property="og:image" content="https://oktin-labs.github.io/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -25,7 +25,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Changelog — Oktin" />
-  <meta name="twitter:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.4." />
+  <meta name="twitter:description" content="Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.5." />
   <meta name="twitter:image" content="https://oktin-labs.github.io/assets/og-image.png" />
 
   <link rel="stylesheet" href="/styles.css" />
@@ -36,7 +36,7 @@
     {
       "@type": "CollectionPage",
       "name": "Oktin Changelog",
-      "description": "Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.4.",
+      "description": "Release history and architectural milestones for Oktin, from v0.1.0 to v0.1.4.5.",
       "url": "https://oktin-labs.github.io/changelog/",
       "isPartOf": {
         "@id": "https://oktin-labs.github.io/#website"
@@ -105,7 +105,29 @@
         <ol class="sp-cl-list">
           <li class="sp-cl-item">
             <div class="sp-cl-meta">
-              <span class="cl-ver">v0.1.4.4 <span class="cl-latest">Latest</span></span>
+              <span class="cl-ver">v0.1.4.5 <span class="cl-latest">Latest</span></span>
+              <time datetime="2027-01-01">Jan 1, 2027</time>
+            </div>
+            <div class="sp-cl-body">
+              <h3>P1–P4 Performance Roadmap, Qwen3-VL/BGE Workers &amp; Windows CUDA Pascal (<code>sm_61</code>)</h3>
+              <p><strong>Added</strong></p>
+              <ul>
+                <li>P1–P4 roadmap (#133): zero-alloc CPU prefill, ARM64 4×4 sdot, GQA FA2 overlap, Marlin W4A16 BF16 Tensor Core GEMM, graph buckets, and ZDR-scoped prefix tiers.</li>
+                <li>BF16 &amp; Split-K tuning: routed BF16 <code>M &ge; 16</code> directly to Tensor Core WMMA and scaled GQA Split-K up to 64 partitions against <code>num_kv_heads</code>.</li>
+                <li>Multimodal &amp; worker ecosystem (#137–#142, #144): native Qwen3-VL Owl runner, <code>owl-point</code> &amp; <code>oktin-bge</code> workers over private <code>oktin-edge</code> IPC sockets, model aliases, and global <code>--speculative</code> controls.</li>
+                <li>Qwen3.5 Slice 2 (#146): independent <code>f64</code> oracle parity for CPU GDN and fused per-head <code>[Q | gate]</code> <code>attn_output_gate</code>.</li>
+                <li>Windows CUDA 12.9 Pascal (<code>sm_61</code>): added decoupled official release asset <code>oktin-windows-x86_64-cuda12.9-sm61.zip</code> (requested in #148).</li>
+              </ul>
+              <p><strong>Fixed</strong></p>
+              <ul>
+                <li>Loader inspect &amp; Unigram tokenizer safety (#134, #135), Linux resident weight page-cache release (#143), streamed KV prefix reuse after early stops (#147), Git Bash pipe hang in <code>verify_hardware.sh</code> (#39), and <code>doctor</code> thread label clarity (#95).</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="sp-cl-item">
+            <div class="sp-cl-meta">
+              <span class="cl-ver">v0.1.4.4</span>
               <time datetime="2026-12-31">Dec 31, 2026</time>
             </div>
             <div class="sp-cl-body">
