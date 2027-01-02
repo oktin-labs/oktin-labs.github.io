@@ -8,8 +8,8 @@
     "email": "aliip714@gmail.com",
     "description": "Independent open-source maintainer building Oktin, a tiny pure-Rust local LLM inference engine focused on zero-bloat performance, direct SafeTensors loading, and strict Zero Data Retention privacy.",
     "webpageUrl": {
-      "url": "https://github.com/oktin-labs/oktin",
-      "wellKnown": "https://oktin-labs.github.io/.well-known/funding.json"
+      "url": "https://oktin-labs.github.io",
+      "wellKnown": "https://oktin-labs.github.io/.well-known/funding-manifest-urls"
     }
   },
   "projects": [
@@ -18,45 +18,47 @@
       "name": "Oktin",
       "description": "Pure-Rust, Apache-2.0 local LLM inference engine (sub-1.5 MiB CPU binary, sub-2.0 MiB CUDA+NVRTC binary) with direct SafeTensors loading, multi-backend support (CPU SIMD, CUDA, ROCm, Metal, Vulkan), and strict Zero Data Retention by default.",
       "webpageUrl": {
-        "url": "https://github.com/oktin-labs/oktin",
-        "wellKnown": "https://oktin-labs.github.io/.well-known/funding.json"
+        "url": "https://oktin-labs.github.io",
+        "wellKnown": "https://oktin-labs.github.io/.well-known/funding-manifest-urls"
       },
       "repositoryUrl": {
         "url": "https://github.com/oktin-labs/oktin",
-        "wellKnown": "https://oktin-labs.github.io/.well-known/funding.json"
+        "wellKnown": "https://github.com/oktin-labs/oktin/raw/dev/.well-known/funding-manifest-urls"
       },
       "licenses": ["spdx:Apache-2.0"],
       "tags": ["ai", "llm", "inference", "rust", "privacy", "local-first"]
     }
   ],
-  "channels": [
-    {
-      "guid": "github-sponsors",
-      "type": "payment-provider",
-      "address": "https://github.com/sponsors/alifakbxr",
-      "description": "One-time or monthly sponsorship through GitHub Sponsors."
-    }
-  ],
-  "plans": [
-    {
-      "guid": "gpu-testing-hardware",
-      "status": "active",
-      "name": "GPU Hardware & Cross-Backend Testing Fund",
-      "description": "Funds physical consumer/workstation GPU hardware (NVIDIA/AMD/Intel) and power/testing rigs to validate kernels, eliminate regressions, and publish reproducible open-source benchmarks across backends.",
-      "amount": 5000,
-      "currency": "USD",
-      "frequency": "one-time",
-      "channels": ["github-sponsors"]
-    },
-    {
-      "guid": "monthly-maintainer",
-      "status": "active",
-      "name": "Core Maintainer Support",
-      "description": "Supports ongoing pure-Rust inference engineering, bug fixes, documentation, CI maintenance, and community PR reviews under Apache-2.0.",
-      "amount": 1000,
-      "currency": "USD",
-      "frequency": "monthly",
-      "channels": ["github-sponsors"]
-    }
-  ]
+  "funding": {
+    "channels": [
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/alifakbxr",
+        "description": "One-time or monthly sponsorship through GitHub Sponsors."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "gpu-testing-hardware",
+        "status": "active",
+        "name": "GPU Hardware & Cross-Backend Testing Fund",
+        "description": "Funds physical consumer/workstation GPU hardware (NVIDIA/AMD/Intel) and power/testing rigs to validate kernels, eliminate regressions, and publish reproducible open-source benchmarks across backends.",
+        "amount": 5000,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": ["github-sponsors"]
+      },
+      {
+        "guid": "monthly-maintainer",
+        "status": "active",
+        "name": "Core Maintainer Support",
+        "description": "Supports ongoing pure-Rust inference engineering, bug fixes, documentation, CI maintenance, and community PR reviews under Apache-2.0.",
+        "amount": 1000,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": ["github-sponsors"]
+      }
+    ]
+  }
 }
